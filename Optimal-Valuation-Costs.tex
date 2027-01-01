@@ -1,0 +1,2800 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Optimal valuation costs for successive minima}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\Sg}{\mathscr S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\la}{\lambda}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\cO}{\mathcal O}
+\title{\vspace{-32pt}Optimal valuation costs for successive minima\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{1 January 2027\vspace{-7pt}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose a subspace inequality with an optimal local
+cost depending on the entire list of target orders at
+each finite prime. The places, the bases and the coefficients
+of the forms may vary. We use the truncated Vojta inequality
+as an external input. The resulting bounds on successive
+minima compare their full polygon with two polygons computed
+from ranks and valuations. For fixed forms a single differential gives the sharp
+coefficient $j(n-j)/2$ on the logarithmic radical at
+index $j$, together with a sharp gap threshold of one.
+For varying fields of bounded degree, a point and
+an incident hyperplane give a gap test with twice the
+normalised log discriminant, independently of rank.
+We prove that every profile cost in the first-minimum
+estimate is necessary over the rationals. This necessity argument uses
+no Diophantine conjecture. The proof of sufficiency uses
+height limits, slopes of adapted cotangent bundles and
+a Wronskian along jets of curves. For fixed lists we give a terminating search for the
+exceptions and constants under the effective input.
+A separate determinant recovers the weighted extended $abc$ inequality.
+\end{abstract}
+
+\section{Moving places and the local cost}
+
+How much should a prime cost in a subspace theorem if
+both the prime and the prescribed precisions may change?
+An extra term proportional to the logarithm of the prime
+can distinguish shallow contact from arbitrarily deep
+contact only through its coefficient. We allow this
+coefficient to depend on the complete list of orders.
+For example in rank four the profiles $(0,0,0,3)$,
+$(0,0,3,3)$ and $(0,3,3,3)$ cost respectively three,
+four and three. We will give an obstruction to reducing
+\emph{any} one of the proposed costs. The obstruction
+uses the same three rational bases at every scale for
+the chosen profile.
+
+
+
+
+Fix a number field $k$ of degree $d_k$. Use absolute values
+extending those on $\Q$, weights
+$\nu_v=[k_v:\Q_v]/d_k$, the maximum norm, and
+$h(x)=\sum_v\nu_v\log\|x\|_v$ on projective vectors.
+At a finite prime $p$ of $k$ put
+$\lambda_p=\log Np/d_k$ and
+$\gamma_p=\lambda_p/\nu_p$. Thus
+$-\log|a|_p=\gamma_p\ord_p a$ with integer order.
+
+For an integer list of length $n$, sorted as
+$a_1\le\cdots\le a_n$, define
+\begin{align}
+ E_n(a)&=\sum_{j=1}^n\min_{i\le j}(a_j-a_i+i-1),\\
+ G_n(a)&=\sum_{j=1}^n a_j-E_n(a)
+        =\sum_{j=1}^n\max_{i\le j}(a_i-i+1).
+ \label{defg}
+\end{align}
+These are symmetric functions of the unsorted list. The first
+is invariant under translation and lies between zero and
+$\binom n2$. The second is nondecreasing in every entry
+and gains $nc$ under common translation by $c$.
+With one more zero before a list starting at zero, $E_n$
+is exactly the weight of Granville~\cite[Conjecture 3]{granville}.
+We follow the sorted notation of Goel~\cite[(5.4)]{goel}.
+In particular neither the weight nor the extended $abc$
+application below is a new conjecture here.
+
+Let $\mathcal L$ be any finite spanning list of nonzero
+$k$-linear forms in $n$ variables. At each place choose a
+basis $I_v$ from the list. For $x$ off all their kernels put
+\[
+ u_{vi}(x)=\log\frac{\|x\|_v}{|L_i(x)|_v},\qquad
+ a_p(x)=(u_{pi}(x)/\gamma_p)_{i\in I_p}.
+\]
+The finite entries are integers. At all good primes each
+basis is integral unimodular and the minimum is zero. Define
+\begin{equation}\label{objective}
+ \Phi(x,I)=
+ \sum_{v\mid\infty}\nu_v\sum_{i\in I_v}u_{vi}(x)
+    +\sum_{p\ \mathrm{finite}}\lambda_p G_n(a_p(x)).
+\end{equation}
+Only finitely many summands are nonzero for a fixed $x$.
+
+
+\paragraph{Input V.}
+We assume the fixed-field part of Theorem A of
+OpenAI~\cite{openai}. For a smooth projective geometrically
+integral variety $Y$ over a number field, a reduced simple
+normal crossings divisor $D$ and a big line bundle $A$, for
+each rational $\delta>0$ one has
+\begin{equation}\label{V}
+ h_{K_Y+D}(y)\le N^{(1)}(D,y)+\delta h_A(y)+O(1)
+\end{equation}
+on rational points outside a proper closed subset. Here
+$N^{(1)}$ counts each prime of good reduction outside a fixed
+finite set once if the point meets $D$. A fixed discriminant
+term is absorbed into the constant. We use this statement
+over finite extensions as well. Only Section~\ref{effect} needs effectivity.
+For the external formal statements and checks see
+Sutherland~\cite{vojcheck}. Those checks do not cover
+the deductions in this paper.
+
+
+\begin{theorem}[Valuation-weighted subspace inequality]\label{rmain}
+Assume Input V and $n\ge2$. Given $\epsilon>0$
+there is a finite union of proper linear subspaces of $k^n$,
+including all listed kernels, outside which
+\begin{equation}\label{weighted}
+ \Phi(x,I)\le(n+\epsilon)h(x)+O_{\epsilon,k,\mathcal L}(1)
+\end{equation}
+simultaneously for all choices of bases at all places.
+\end{theorem}
+
+For example, if one retains the ordinary local sum
+at a varying finite set of primes $S$ and at infinity,
+one may put on the right the extra term
+$\sum_{p\in S}\lambda_p E_n(a_p(x))$. Indeed the omitted
+good-prime $G_n$ are nonnegative. One may maximize separately
+at each place. The cost is at most
+$\binom n2\sum_{p\in S}\lambda_p$, with no factor increasing
+as $\epsilon$ decreases. In particular a prime with just one
+positive order $a$ costs only $\min(a,n-1)$.
+A fixed exceptional set for all $\epsilon$ is not asserted.
+
+
+\begin{corollary}[Extended $abc$]\label{five}
+Assume Input V and take $n\ge2$. For a point
+$x=(x_0:\ldots:x_n)$ over $k$ with $\sum x_i=0$ and no
+nonempty proper vanishing subsum, remove the minimum at
+each finite prime from the $n+1$ orders and discard one
+of the resulting zeros to give $a_p$. Then
+\[
+ h(x)\le(1+\epsilon)\sum_p\lambda_p E_n(a_p)
+          +O_{k,n,\epsilon}(1).
+\]
+In particular a primitive integral tuple of this kind
+over $\Q$ satisfies
+$\max_i|x_i|\ll_\epsilon(\prod_p p^{E_n(a_p)})^{1+\epsilon}$.
+\end{corollary}
+
+
+\subsection{Main claims and relation to prior work}
+
+Theorem~\ref{movingmain} makes Theorem~\ref{rmain}
+uniform over fields of bounded degree and lists of
+bounded length, with a term linear in the coefficient
+height and an explicit discriminant term. Theorems
+\ref{polygon} and \ref{movingpoly} give the two polygon
+bounds. Theorem~\ref{gaptheorem} gives the optimal support
+coefficient at each polygon index, including a simultaneous
+example. Theorem~\ref{uniformgap} extends the gap
+estimate to varying lists and fields. Its proof uses
+a separate incidence estimate, Proposition~\ref{contactpair}.
+Proposition~\ref{inverse} gives a converse using
+only first minima. Theorem~\ref{necessary} proves the
+pointwise necessity of the weights. More precisely, for
+each $n$ and each profile, lowering its cost while
+increasing none of the other costs is impossible, even
+allowing a loss of arbitrarily small slope in height.
+The conclusion holds separately for the subspace inequality
+and the first-minimum assertion. Section~\ref{sharp} can be
+read independently of the geometric proof.
+
+The integer form of Corollary~\ref{five} is Conjecture 3
+of Granville~\cite{granville}. The weight is the one
+from his function-field result. In particular his
+Section 7 explains the geometric difficulties with
+exceptional surfaces already for five summands.
+Goel~\cite[Theorem 8 and Appendix C.3]{goel} has
+already stated a proof of the full extended $abc$
+inequality with a relative discriminant term.
+We claim no priority for that conclusion.
+Goel~\cite[Theorem 7 and (5.2)]{goel} gives the sharp uniform coefficient
+$\binom n2$ on the support in our rank convention off
+linear exceptions. In the full differential rank case
+his linear-series estimate has coefficient one off a
+geometric exception. Our gap criterion concerns the span
+at a specified break of a lattice of feasible vectors.
+The question here is whether that span must itself
+minimise the rank cost. His proof also treats superadditivity,
+normal-direction orders, separation of intersections and
+the use of slopes. Our argument uses a highest coefficient
+of a one-parameter jet Wronskian, a limiting boundary
+coefficient for each divisor and an elementary matrix
+construction to remove the linear exceptions. The cost
+question asked here is finer than the worst coefficient
+on a prime, including for the test over $\Q$. See also
+Zhang and Yang~\cite{zy} for the uniform radical exponent.
+No linear-exponent bound on an unweighted radical is
+asserted.
+
+For the slope and twisted-height setting compare
+\cite{bs,ef}. Effective subspace inequalities
+\cite{aac,sernau} address explicit bounds. Section~\ref{effect} gives a reduction to the effective
+Vojta algorithm for fixed lists. No numerical constants
+for the global inequalities are evaluated here. The
+deductions and claims to novelty require independent
+review.
+
+\subsection{Plan of the proof}
+
+
+The first issue is descent along nonlinear exceptional sets.
+On a smooth model of any spanning variety with a simple
+normal crossings boundary, a sequence violating the theorem
+gives a linear functional on divisor classes. At a boundary
+component $F$ let $h_F$ be the limiting normalised height
+and $N_F$ the corresponding truncated count. The relevant
+coefficient is $1-N_F/h_F$. Applying Input V on the model
+bounds the determinant of its adapted cotangent bundle.
+To control every tensor power one must bound the largest
+slope as well. A putative positive slope gives, in the
+opposite direction in the tangent bundle, an algebraic
+foliation by the work of Campana and P\u aun~\cite{cp}.
+We apply Input V again on its rational quotient. The
+prime counts in this second application are the reason
+for using logarithmic differentials and weak toroidalization.
+
+The second issue is that averages of contact orders do not
+determine averages of the desired nonlinear weight. Instead
+we take a highest coefficient of a Wronskian on the jet
+space of curves. A ramified change of one parameter gives
+an inequality for each coefficient and \emph{each} contact
+order. We can then average the inequalities before taking
+a maximum over coefficients. A finite series of boundary
+blowups separates all contacts of bounded total order.
+The remaining intersections cost arbitrarily little after
+normalisation. No version of Input V with a point-dependent
+boundary is used.
+
+\begin{lemma}[{\cite[Appendix C.3]{goel}}]\label{partition}
+For any partition of a sorted list into sublists one has
+\[
+ \sum_J E_{\#J}(a_J)\le E_n(a).
+\]
+\end{lemma}
+\begin{proof}
+For the $k$th member at index $j$ of a sublist, consider
+any $i\le j$ in the full minimum. If $i\ge k$ the candidate
+$a_j-a_i+i-1$ is at least $k-1$, an available sublist
+candidate. If $i<k$, the $i$th member of the sublist has
+value at least $a_i$, so supplies a candidate no larger.
+Sum over the partition.
+\end{proof}
+
+\section{Height limits and rational quotients}\label{seq}
+
+Let $Y\subseteq\PP^{n-1}$ be geometrically integral,
+spanning and positive-dimensional. Work with a sequence
+$x_\ell$ of points over a fixed number field, generic in the
+sense that each proper closed subset contains only finitely
+many terms. Suppose $h_\ell=h(x_\ell)\to\infty$.
+On any smooth projective birational model $X$ with morphism
+to $Y$, write $L$ for the hyperplane pullback. Points
+are lifted on the birational open and we suppress finitely
+many exceptions. Divisors, models and rational maps may be
+defined over finite extensions. A countable diagonal
+subsequence permits all the limits below simultaneously
+over $\overline{\Q}$, including on all such models.
+Alternatively one may take a new subsequence whenever a
+fixed model is chosen.
+
+\begin{lemma}\label{alpha}
+The limits
+\[
+ \alpha\cdot M=\lim_\ell h_M(x_\ell)/h_\ell
+\]
+give a movable real curve class on $X_{\mathbb C}$, with
+$\alpha\cdot L=1$. For any fixed reduced prime divisor
+$F$, put
+\[
+ A_F=\alpha\cdot F,\qquad
+ N_F=\lim_\ell N^{(1)}(F,x_\ell)/h_\ell .
+\]
+Then $0\le N_F\le A_F$. Enlarging a fixed field or the
+finite set of excluded primes does not affect the limits.
+\end{lemma}
+\begin{proof}
+Every fixed ample height is $O(h_L+1)$ off a proper
+closed set by bigness of $L$, and all fixed divisor
+heights are bounded in absolute value by such a height
+up to a constant. For a numerically trivial divisor add
+an arbitrarily small positive rational multiple of an
+ample divisor to it and its negative. Both become ample,
+so its normalised height tends to zero. This proves
+linearity on numerical classes. Extension of algebraically
+closed fields preserves the N\'eron--Severi space, and the
+effective cone has the same closure after extension. For
+example, divisors on the extension can be spread out in a
+family over a finite type base and specialised to a closed
+point over $\overline{\Q}$, preserving their numerical
+classes and, for effective divisors, effectivity. One can
+use the universal family over a Hilbert scheme on the
+Cartier locus for the latter assertion. Thus $\alpha$ is
+nonnegative on the pseudo-effective cone, by the lower
+bound on heights of effective divisors away from their
+support. Apply the projective duality of
+Boucksom--Demailly--P\u aun--Peternell~\cite[Theorem 0.2]{bdpp}.
+The count for $F$ is bounded by the height of $F$ up to
+a constant, by integral local equations at good places
+and the lower bounds for the remaining local heights.
+Truncated counts are preserved at unramified primes on
+extending the field, and a fixed finite set contributes
+$O(1)$ to each count.
+\end{proof}
+
+Fix a reduced simple normal crossings divisor
+$\Delta=\sum F$ on $X$. For a dominant rational map
+$f:X\dashrightarrow B$ with $\dim B=b>0$ let $H_f$ be
+the saturation in $\Omega_X^1(\log\Delta)$ of the
+generic span of the pullbacks of rational differentials
+from $B$. Write
+\[
+ M_f=\det H_f,\qquad
+ \mathcal R_f=\{F\subset\Delta:
+  \operatorname{Res}_F H_f\ne0\text{ at the generic point}\}.
+\]
+Determinants of torsion-free sheaves are taken with
+reflexive hull. In local coordinates with $F=(u=0)$,
+membership in $\mathcal R_f$ means some section in the
+saturated module has nonzero $du/u$ coefficient modulo $u$.
+Equivalently the wedge of a local basis has nonzero
+residue. Indeed saturation makes the reductions of that
+basis independent over the residue field.
+
+\begin{proposition}[Quotient inequality]\label{quot}
+Assume Input V. For every such map defined over
+$\overline{\Q}$,
+\begin{equation}\label{quotineq}
+ \alpha\cdot M_f\ \le\ \sum_{F\in\mathcal R_f}N_F .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Resolve $f$ and use weak toroidalization
+\cite[Theorem 1.1]{adk} on the resulting projective
+morphism, marking the inverse image of $\Delta$.
+This gives smooth projective birational models, a morphism
+$\mu:X'\to X$ and a dominant toroidal morphism
+\[
+ f':(X',\Delta')\longrightarrow (B',\Gamma)
+\]
+with reduced simple normal crossings boundaries and
+$\mu^{-1}\Delta\subseteq\Delta'$. All data can be taken
+over a fixed finite extension. The logarithmic map from
+$f'^*\Omega_{B'}^1(\log\Gamma)$ into
+$\Omega_{X'}^1(\log\Delta')$ is a subbundle inclusion.
+Indeed in the completed toroidal coordinates the matrix
+on logarithmic differentials is a constant exponent
+matrix of full rank in characteristic zero, using
+logarithmic differentials of the unit coordinates as well.
+At any component $G$ mapping into $\Gamma$ at least one
+exponent along $G$ is positive. Consequently the image
+of the wedge of the $b$ base forms has nonzero residue
+along $G$.
+
+There is a natural map of line bundles
+\begin{equation}\label{line}
+ \mu^* M_f\longrightarrow
+ f'^*(K_{B'}+\Gamma).
+\end{equation}
+Indeed $M_f$ maps into $\Omega_X^b(\log\Delta)$,
+first in codimension one and then everywhere by normality.
+Pull back logarithmically to $X'$. The resulting map lands
+generically in the indicated determinant line and hence
+everywhere, since that line is a subbundle. Let $A$ be
+the effective divisor of the nonzero map \eqref{line}.
+
+We claim that every $G$ as above either occurs in $A$
+or is contained in $\mu^{-1}F$ for some $F\in\mathcal R_f$.
+If $G$ is absent from $A$, a pulled back generator has
+nonzero residue along $G$. On $X$ the coefficients of
+wedge terms containing $du/u$ for an unmarked component
+$F=(u=0)$ outside $\mathcal R_f$ are divisible by $u$,
+since the residue of the wedge vanishes generically on
+$F$ and is a regular logarithmic form there. If the
+centre of $G$ is in no member of $\mathcal R_f$, all
+the logarithmic factors through the centre can therefore
+be replaced by regular ones. For a wedge involving
+several of them the coefficient is divisible by their
+product, by the normal crossings assumption. Its pullback
+is regular there and has zero residue along $G$. This
+proves the claim, even when the centre has codimension
+larger than one.
+
+Spread the inclusions out away from a fixed finite set.
+At a prime counted by $\Gamma$ the point on $X'$ meets
+some such $G$. If this is paid by $A$, its local height
+contributes at least one normalised prime weight.
+Otherwise a member of $\mathcal R_f$ is met on $X$.
+It follows that
+\[
+ N^{(1)}(\Gamma,f'(x_\ell))\le h_A(x_\ell)
+         +\sum_{F\in\mathcal R_f}N^{(1)}(F,x_\ell)+O(1).
+\]
+Apply \eqref{V} on $B'$. Its exceptional set pulls
+back to a proper closed subset and the pulled back
+error height is $O(h_\ell+1)$ by bigness.
+Subtract $h_A$ using \eqref{line}, divide by $h_\ell$
+and send the error coefficient to zero.
+\end{proof}
+
+The identity map gives in particular
+$\alpha\cdot(K_X+\Delta)\le\sum_F N_F$. Applying this
+last inequality alone would control only the total degree
+of the logarithmic cotangent bundle.
+
+\section{The adapted cotangent bound}\label{adapt}
+
+For $A_F>0$ set $\beta_F=1-N_F/A_F$, and use
+$\beta_F=0$ when $A_F=0$. Choose rational coefficients
+$0\le \theta_F\le\beta_F$ and set $D_\theta=\sum\theta_F F$.
+We may and will take $\theta_F<1$, using limits at one.
+All the complex algebraic geometry in this section is on
+the fixed smooth projective model of Section~\ref{seq}.
+
+Take a smooth Galois Kawamata cover
+$\pi:Z\to X$ adapted to $D_\theta$ as in
+\cite[Lemma 5.2 and Definition 5.3]{cp}.
+Denote the adapted cotangent on $Z$ by $\mathcal C$
+and its dual by $\mathcal T$. It is useful to describe
+$\mathcal C$ as a subsheaf of
+$\pi^*\Omega_X^1(\log\Delta)$. At a generic point over
+$F=(u=0)$ of ramification index $e$, in a coordinate
+$u=w^e$, keep the pulled back tangential generators and
+use
+\begin{equation}\label{generator}
+ w^{e(1-\theta_F)}\,\pi^*(du/u)
+\end{equation}
+as normal generator. This formula includes $\theta_F=0$.
+Away from $\Delta$ use the pullback of ordinary
+differentials, including along auxiliary branch divisors.
+This describes all divisorial calculations needed here.
+In particular $\det\mathcal C$ has class
+$\pi^*(K_X+D_\theta)$.
+
+Use the movable slope with respect to the class
+$\alpha_Z$ defined by
+$\alpha_Z\cdot M=(\alpha\cdot\pi_*M)/\deg\pi$.
+It is movable by duality and pushforward of effective
+divisors. Normalisation makes the degree of a pullback
+equal to its degree downstairs. We use the
+Harder--Narasimhan filtration and tensor product rule
+for movable classes \cite[Theorem 4.2]{gkp},
+\cite[Section 2]{cp}. In particular
+the largest slope of a reflexive tensor product is
+the sum of the largest slopes of the factors.
+
+\begin{lemma}\label{sat}
+Let $H$ be a saturated subsheaf of
+$\Omega_X^1(\log\Delta)$, $M=\det H$, and
+$\mathcal R(H)$ the set of its nonzero generic residues.
+The saturation in $\mathcal C$ of the corresponding
+generic subspace has degree
+\begin{equation}\label{satdegree}
+ \alpha\cdot M-\sum_{F\in\mathcal R(H)}
+                     (1-\theta_F) A_F .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Over the discrete valuation ring of $F$, if the residue
+is nonzero, use one generator with unit normal coefficient
+and subtract multiples of it to make the others tangential.
+Exactly this first generator must acquire the factor in
+\eqref{generator}. If the residue is zero, every normal
+coefficient is divisible by $u$, which already suffices.
+Saturation in the ambient logarithmic module before
+intersection with the adapted lattice persists after
+pullback at these discrete valuation rings, since the
+submodule is a direct summand. Summation gives
+\eqref{satdegree}.
+\end{proof}
+
+\begin{theorem}\label{slope}
+Under Input V one has $\mu_{\max,\alpha_Z}(\mathcal C)\le0$.
+Consequently the same bound holds for every tensor product
+of symmetric powers of $\mathcal C$.
+\end{theorem}
+\begin{proof}
+The total degree of $\mathcal C$ is nonpositive by
+Proposition~\ref{quot} for the identity map and
+$(1-\theta_F)A_F\ge N_F$.
+Suppose the largest slope is positive. Then $\mathcal T$
+has a negative slope and nonnegative total degree.
+Let $\mathcal P$ be the positive part of its
+Harder--Narasimhan filtration, ending just before the
+first nonpositive slope. It is nonzero, proper, saturated,
+Galois invariant and satisfies
+\[
+ \mu_{\min}(\mathcal P)>0,\qquad
+ \mu_{\max}(\mathcal T/\mathcal P)\le0,\qquad
+ \deg(\mathcal T/\mathcal P)<0 .
+\]
+By the algebraicity criterion of Campana and P\u aun
+\cite[Theorem 6.4, see also Corollary 5.9 and Theorem 1.1]{cp},
+the saturation of $\mathcal P$ in $\pi^*T_X$ defines
+an algebraic foliation $\mathcal F$ downstairs. The
+required strict inequality of twice the minimum slope
+against the quotient maximum holds by the displayed bounds.
+
+Let $H$ be the saturated logarithmic annihilator of
+$\mathcal F$. The saturation of its generic pullback
+in $\mathcal C$ is $(\mathcal T/\mathcal P)^*$, of
+strictly positive degree. We explain why the foliation
+can be used over $\overline{\Q}$, even though the slope
+argument was over $\mathbb C$.
+
+First, the positive part $\mathcal P$ is the unique
+saturated subsheaf of maximum degree and smallest rank
+among those of maximum degree. Indeed projecting any
+subsheaf to the nonpositive quotient cannot add positive
+degree, and omitting any positive-rank quotient of
+$\mathcal P$ loses strictly positive degree. Equality
+with the same rank then forces equality by saturation.
+Equivalently its annihilator in $\mathcal C$ maximises
+degree and has largest rank among maximisers, by the
+determinant identity for duals and annihilators.
+The degree of any saturated pullback subspace in
+$\mathcal C$ is given by \eqref{satdegree}, also when
+the downstairs subspace is initially complex. This formula
+is invariant under all automorphisms of $\mathbb C$ over
+$\overline{\Q}$. Indeed the components are defined over
+$\overline{\Q}$, and numerical classes are fixed, by the
+base-change observation in Lemma~\ref{alpha}. The unique
+maximiser $H$ with this rank thus descends. For instance
+its generic subspace in a rational frame has invariant
+reduced echelon coefficients, hence coefficients in
+$\overline{\Q}(X)$. This reasoning does not require the
+chosen cover to be invariant under those automorphisms.
+
+By algebraic integrability over $\mathbb C$ there are
+$\operatorname{rk}H$ algebraically independent rational
+first integrals. They may also be chosen over
+$\overline{\Q}$. Express them in a fixed affine model as
+quotients of polynomials of bounded degree, using the
+degrees of any complex witnesses. Vanishing on the
+distribution of their differentials, nonzero denominators
+and a nonzero wedge of the differentials are finitely many
+polynomial equations and open conditions on coefficients
+over $\overline{\Q}$, after clearing denominators and
+comparing in finite-dimensional spaces of regular functions.
+Existence over $\mathbb C$ implies existence over the
+algebraic closure. These first integrals give a dominant
+rational map $f$ for which $H=H_f$.
+
+Now Proposition~\ref{quot} and Lemma~\ref{sat} bound
+the strictly positive degree by
+$\sum_{F\in\mathcal R_f}(N_F-(1-\theta_F)A_F)\le0$,
+a contradiction. The assertion for tensor products follows
+from the slope rule, since symmetric powers are direct
+summands of tensor powers in characteristic zero.
+\end{proof}
+
+\section{A Wronskian on jets of curves}\label{jets}
+
+We give the local calculation in detail. It is independent
+of heights. Work in characteristic zero on a smooth
+positive-dimensional $X$ with a line bundle $L$ and
+$n\ge2$ linearly independent sections. Put $T=\binom n2$.
+A smooth model of a spanning subvariety has such sections,
+and every basis from the list gives a basis of the same
+linear system.
+
+\begin{lemma}\label{tensor}
+There are nonnegative integers $k_1,\ldots,k_{n-1}$
+with $\sum j k_j=T$ and a nonzero section
+\[
+ W\in H^0\left(X,L^n\otimes\bigotimes_{j=1}^{n-1}
+                           \Sym^{k_j}\Omega_X^1\right)
+\]
+well defined up to a nonzero scalar under a change of
+basis of the sections. At a prime divisor $F=(u=0)$ in
+a regular coordinate frame, write the tensor using
+$du/u$ and the ordinary tangential differentials. If
+a nonzero coefficient involves $r$ normal factors and
+has order $j_F$ at $F$, and $d_i$ are the orders
+of the $n$ sections of any basis, then for every integer
+$m\ge1$
+\begin{equation}\label{jetest}
+ m j_F-r\ \ge\ G_n(m d_1,\ldots,m d_n).
+\end{equation}
+In particular $j_F\ge\sum_i d_i$.
+\end{lemma}
+\begin{proof}
+In a local frame write $z$ for the row of the sections.
+For the jet of a parametrised curve $x(t)$ take the
+determinant with rows
+\[
+ \left(\frac{d}{dt}\right)^i z(x(t))\big|_{t=0},
+ \qquad 0\le i<n .
+\]
+It is polynomial in the coordinate derivatives
+$\xi_1,\ldots,\xi_{n-1}$, with $\xi_i=x^{(i)}(0)$,
+and has weighted degree $T$. Multiplication of the row
+by a function multiplies the determinant by its $n$th
+power since every other term adds earlier rows.
+A constant basis change multiplies it by the determinant
+of the change of basis.
+
+This polynomial is not zero. At a smooth point, the
+section germs remain independent in the completed local
+ring. Choose $D$ such that their span injects into the
+quotient by the $(D+1)$st power of its maximal ideal.
+In regular parameters $x_i$, substitute $x_i=t^{b_i}$
+with positive integer $b_i$ separating all monomials of
+degree at most $D$ and making every higher degree
+monomial have higher order. For example take
+$b_i=M+(D+1)^i$ with $M$ sufficiently large. The
+resulting formal series are independent. Their ordinary
+Wronskian is a nonzero series, by elimination to distinct
+leading powers and a Vandermonde determinant. If the
+jet polynomial were identically zero, its evaluation
+along this formal parametrisation as a series would
+vanish.
+
+Take the highest nonzero multidegree of the polynomial
+in lexicographic order, comparing the degrees in
+$\xi_{n-1}$ first, then $\xi_{n-2}$ and so on.
+A coordinate change acts on each $\xi_j$ by its
+Jacobian plus a polynomial in lower derivatives. Thus
+the chosen component transforms simply by the Jacobian
+in each variable, giving the asserted tensor. The same
+chain rule is valid after pulling back by a map between
+smooth coordinate charts, including a ramified substitution.
+The coefficient of this multidegree in the pullback is
+the ordinary pullback of $W$. This assertion does not
+require that the multidegree remain nonzero under every
+map.
+
+At a general point of $F$, substitute $u=w^m$ and
+leave the other parameters $y$ unchanged. Each section
+is now divisible by $w^{m d_i}$. We first show that
+every ordinary jet coefficient of the pulled back
+determinant is divisible by $w^{G_n(m d)}$. Use
+indeterminate constant velocities and higher derivatives
+for each coordinate, with nonzero first velocity in
+the $w$ direction. In the formal jet expression let
+the starting coordinates be $(w,y)$ and write the
+parametrisation as
+\[
+ (w+p(t),\,y+q(t)),\qquad p(0)=q(0)=0,\quad p'(0)\ne0.
+\]
+Use the formal solution $t_0$ of $w+p(t_0)=0$. Then
+$t_0$ has order one in $w$. Recenter at $t_0$ with
+parameter $s=t-t_0$. The $i$th series is divisible by
+$s^{m d_i}$ over the formal coefficient ring, since the
+normal coordinate vanishes at $s=0$. The $s$-Wronskian
+is divisible by $s^{G_n(m d)}$ in that ring. Indeed,
+over its fraction field either the Wronskian vanishes
+or the increasing distinct orders $e_1<\cdots<e_n$
+of an echelon basis satisfy
+$e_j\ge\max_{i\le j}(m d_i+j-i)$ for sorted orders
+$d_i$. The determinant then has order
+$\sum e_j-T\ge G_n(m d)$. Divisibility by a pure power
+of $s$ descends to the coefficient ring. Evaluation at
+$s=-t_0$ gives the required $w$-order. Equivalently,
+one can do this calculation at a general closed point
+in formal coordinates over the field of the indeterminate
+jet entries. Since these entries are algebraically
+independent, divisibility holds coefficient by coefficient.
+
+In the chosen tensor a factor $du/u$ pulls back to
+$m\,dw/w$. In the ordinary frame the coefficient in
+question therefore has order $m j_F-r$ in $w$.
+This proves \eqref{jetest}. Divide by $m$ and use
+$0\le E_n\le T$ to obtain the last assertion.
+\end{proof}
+
+The use of the jet polynomial is essential to this
+argument. Estimates based only on the sum of differential
+orders do not account for equal high orders in different
+columns. The echelon orders of a single-parameter
+Wronskian do.
+
+\subsection{Cost on a fixed model}
+
+Return to the sequence of Section~\ref{seq}. Suppose
+$\Delta$ contains all zero divisors $D_i$ of the
+listed forms. For each component fix a regular frame
+at a general point as in Lemma~\ref{tensor}. For its
+nonzero tensor coefficients retain just the pairs
+$(r,j_F)$ in that lemma. Define
+\[
+ C_F=\max_{(r,j_F)}\{r N_F-j_F A_F\}.
+\]
+\begin{proposition}\label{cost}
+Under Input V one has
+\begin{equation}\label{costeq}
+ n+\sum_{F\subset\Delta} C_F\ge0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use first a rational choice $\theta_F$ as in
+Section~\ref{adapt}. Put
+$c_F=\max_{(r,j_F)}(r(1-\theta_F)-j_F)$, allowing
+negative values. On the adapted cover the coefficient
+of a tensor monomial in the frame \eqref{generator}
+has order $e(j_F-r(1-\theta_F))$. Consequently there is
+a nonzero morphism
+\[
+ \pi^*\cO_X(-nL-\textstyle\sum c_F F)
+   \longrightarrow\bigotimes_{j=1}^{n-1}
+                                  \Sym^{k_j}\mathcal C .
+\]
+The indicated pullback divisor is integral, or one may
+clear denominators by a tensor power. This construction
+only uses codimension-one orders. Regularity elsewhere
+follows by normality and local freeness. In particular
+there is no pole at an auxiliary branch divisor away
+from $\Delta$. Theorem~\ref{slope} bounds the degree of
+the source above by zero. As $\alpha\cdot L=1$, this
+gives $n+\sum c_F A_F\ge0$. Send the rational choices
+up to $\beta_F$, observing $c_FA_F\to C_F$, also
+when $A_F=0$.
+\end{proof}
+
+\section{Simultaneous local estimates and descent}
+
+We still need to compare \eqref{costeq} with the actual
+orders at primes of the points of the sequence. A prime
+may meet more than one component. The following elementary
+separation will allow for the failure of additivity of
+$E_n$ under such contacts.
+
+\begin{lemma}\label{separate}
+Let $(X_0,\Delta_0)$ be a smooth projective model with
+reduced simple normal crossings boundary. Given any
+integer $H\ge1$ there is a sequence of blowups of
+boundary strata, with reduced total boundary $\Delta$,
+such that, at good primes, any point off the boundary
+whose reduction meets more than one component of
+$\Delta$ had total contact order greater than $H$ with
+$\Delta_0$.
+\end{lemma}
+\begin{proof}
+Blow up successively the intersections of the strict
+transforms of all pairs of distinct components present
+at the start of a round. Omit empty centres. Each
+centre is smooth, allowing disconnected components,
+and simple normal crossings are preserved. In a blowup
+of a pair, two positive orders $a,b$ become $a-b,b$
+if $a\ge b$ or $a,b-a$ otherwise, omitting zeros.
+The smaller positive order is the order of the new
+exceptional divisor. Other orders are unchanged.
+If at most one member of the pair is hit the point
+is unaffected. Thus total order never increases and
+decreases at least once per round for any point still
+meeting several components. Perform $H$ rounds.
+The computation holds after spreading out the finite
+sequence of blowups at good primes.
+\end{proof}
+
+\begin{proposition}\label{gen}
+Assume Input V. For any generic sequence on a spanning
+$Y$ as above and arbitrary choices $I_{v,\ell}$,
+\[
+ \limsup_{\ell\to\infty}
+     \frac{\Phi(x_\ell,I_\ell)}{h_\ell}\le n .
+\]
+\end{proposition}
+\begin{proof}
+Pass to a subsequence realising the limsup. The quotients
+are bounded above by the product formula for the finitely
+many listed forms, since each $u_{vi}$ has negative part
+bounded by summable constants. Take a smooth projective
+resolution $X_0$ of $Y$ with reduced boundary $\Delta_0$
+containing all the zero divisors of the listed forms.
+Fix $H$, apply Lemma~\ref{separate}, and work on the
+resulting $X$. All quantities in Sections~\ref{seq}--\ref{jets}
+can be formed after a further subsequence. Use a fixed
+field extension if necessary and the same bases at all
+places above an original place. This changes $\Phi$ by
+$O(1)$ since ordinary local sums are preserved, and all
+truncations are bounded and unchanged at unramified
+places after normalisation.
+
+Write $d_F=(\ord_F D_i)_{i\in I_v}$ at each place
+for the chosen basis and put $\rho_F=\sum d_{F,i}$.
+These are allowed to depend on the point and the place.
+Choose for each $F$ a pair $(r_F,j_F)$ attaining $C_F$.
+Lemma~\ref{tensor} applies simultaneously to every basis,
+since the tensor changes by a constant. We use both
+\begin{equation}\label{twobounds}
+ j_F\ge\rho_F,\qquad
+ m j_F-r_F\ge G_n(m d_F)\quad(m\ge1).
+\end{equation}
+
+Take local Weil functions $l_{F,v}$ for the components,
+including the weights $\nu_v$. At good finite primes
+these equal $\lambda_p m_F$, where $m_F$ is the
+intersection order. At every place one has
+\[
+ \nu_v\sum_{i\in I_v}u_{vi}(x)
+       =\sum_F \rho_F l_{F,v}(x)+O_v(1)
+\]
+with zero error at good primes and bounded total error
+since the list is fixed. At a good prime the actual basis
+orders are exactly $\sum_F m_F d_F$. At a prime hitting
+only $F$ we therefore obtain
+\[
+ \lambda_p G_n(a_p(x))+
+       r_F\lambda_p-j_F l_{F,p}(x)\le0 .
+\]
+At a prime hitting no component all terms vanish.
+At one hitting several components use $G_n(a)\le\sum a_i$,
+$j_F\ge\rho_F$ and $0\le r_F\le T$. Thus
+\[
+ \lambda_p G_n(a_p(x))+
+ \sum_{F:m_F>0}(r_F\lambda_p-j_F l_{F,p}(x))
+        \le (\dim X)T\lambda_p .
+\]
+At bad and infinite places the ordinary local sum less
+$\sum j_F l_{F,v}$ is bounded above by a summable error
+by the first bound of \eqref{twobounds} and local lower
+bounds. The bounded truncations at bad places cause no
+problem.
+
+The primes with several contacts have total normalised
+weight at most $(h_{\Delta_0}(x)+O_H(1))/H$ by
+Lemma~\ref{separate} and the local lower bounds on the
+original model. Importantly, $h_{\Delta_0}\le C h_L+O(1)$
+off a fixed closed subset with $C$ independent of $H$.
+Summing, dividing by $h_\ell$ and passing to the limit
+therefore gives
+\[
+ \limsup_\ell\frac{\Phi(x_\ell,I_\ell)}{h_\ell}
+       +\sum_F (r_F N_F-j_F A_F)
+       \le \frac{(\dim Y)TC}{H}.
+\]
+The sum is $\sum C_F$. Apply \eqref{costeq} and then
+let $H$ tend to infinity. The original limsup was fixed
+before $H$ was chosen.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rmain}]
+If no proper closed set on a spanning variety sufficed
+for \eqref{weighted} with some constant, enumerate the
+proper closed subsets over $\overline{\Q}$ and choose
+successive violations with excess tending to infinity
+outside the first $\ell$ subsets. Heights tend to infinity
+by Northcott finiteness and the uniform bound on $\Phi$
+at any fixed point. This contradicts
+Proposition~\ref{gen}. Hence there is a proper exceptional
+set. Descend on its finitely many irreducible components,
+extending the field as needed. Nonspanning components
+lie in proper linear spaces, whose intersections with
+$k^n$ are proper $k$-subspaces. Zero-dimensional components
+only cost a constant. Finitely many descents suffice.
+\end{proof}
+
+\section{Moving coefficients and fields of bounded degree}\label{moving}
+
+Write
+\[
+ \mathfrak d(k)=\frac{\log|\operatorname{disc} k|}{[k:\Q]},
+ \qquad
+ H=1+h(1:\text{all entries of the list}).
+\]
+Fix a bound $D$ for $[k:\Q]$, and fix $n$ and the list
+length $R$. In this section we use the bounded-degree
+version of Input V, namely Theorem A of \cite{openai}
+with $\mathfrak d(k(y))$ added on the right, where
+$k(y)$ here denotes the field generated by the point
+over the fixed field of definition of the variety.
+The degree bound in any application may depend on the
+chosen model.
+
+\begin{theorem}\label{movingmain}
+Assume the bounded-degree input. Given $\epsilon>0$
+there is a finite collection of systems of $n$ univariate polynomials
+whose coefficients are rational polynomials in the
+$Rn$ entries and a constant $C_\epsilon$,
+depending only on $D,n,R,\epsilon$, with the following
+property. Specialise each system at the given list. Skip a system
+if any polynomial becomes identically zero. Take all
+nonzero rows obtained by choosing for each coordinate
+a root of its corresponding polynomial. Outside the
+kernels of the resulting bounded number of rows one has
+\begin{equation}\label{movingestimate}
+ \Phi(x,I)\le(n+\epsilon)h(x)+
+     \binom n2\mathfrak d(k)+C_\epsilon H .
+\end{equation}
+The list may be any spanning list over $k$, and all local
+bases may vary. The given forms may be included among
+the exceptional rows.
+\end{theorem}
+
+This is a uniformity statement for moving lists.
+The constant and the finite family are not computed.
+We include the parameter argument since applying the
+fixed-list theorem separately gives no control on its
+constant, and ordinary tensor enlargement of the list
+can increase the valuation cost.
+
+\subsection{Generic sequences over the parameter space}
+
+Suppose the assertion fails. Enumerate all such systems
+of polynomials with rational coefficients and take a
+sequence violating \eqref{movingestimate} with the first
+$\ell$ systems and $C_\epsilon=\ell$, including the listed
+kernels throughout. Write $a_\ell$ for the coefficient
+point in the affine chart of projective parameter space.
+For each fixed point and list, the negative part of
+$u_{vi}$ is bounded by the local log of the maximum
+of one and the row coefficients, plus $\log n$ at
+infinity. Thus
+\[
+ \Phi(x,I)\le R h(x)+O_{n,R}(H)
+\]
+by the product formula. We get $H=o(h_\ell)$,
+$h_\ell=h(x_\ell)\to\infty$ and, after passage to
+a subsequence,
+$\mathfrak d(k_\ell)/h_\ell\to \delta\ge0$ finite.
+
+Choose a minimal irreducible locus over $\overline{\Q}$
+supporting an infinite subsequence of $(a_\ell,x_\ell)$.
+On it this subsequence is generic. Resolve it to $X$
+with a morphism to the closure $S$ of the coefficient
+image. Use $M,L$ for the pullbacks of the two hyperplanes.
+Then $M+L$ is big, with $\alpha\cdot M=0$ and
+$\alpha\cdot L=1$. The argument of Lemma~\ref{alpha}
+works with $M+L$ in the bigness comparisons.
+One may replace $k_\ell$ by its compositum with a fixed
+number field defining the model and all required divisors,
+and use the original bases at all primes lying above a
+given one. Ordinary local sums are then preserved. The
+extension can ramify only over fixed rational primes so
+the total difference of the bounded truncations is $O(1)$.
+Also the normalised discriminant of the compositum is
+at most $\mathfrak d(k_\ell)+O(1)$ by the discriminant
+inequality for composita. For example, take a fixed
+integral primitive element of a Galois field containing
+the fixed field. Over $k_\ell$ its minimal polynomial
+has integral coefficients and discriminant dividing the
+fixed polynomial discriminant. The relative field
+discriminant divides that of this order. A subfield
+does not have larger normalised discriminant by the tower
+formula.
+
+The coordinate sections are independent on the geometric
+generic fibre component corresponding to the function
+field of $X$. Indeed a dependence over the algebraic
+closure of the parameter function field gives, after
+normalising one entry to one, algebraic coefficients in
+a finite extension of $\overline{\Q}(S)$. Each satisfies
+a nonzero polynomial over $\Q(S_{\Q})$, where $S_{\Q}$
+is the rational Zariski closure of the parameter locus.
+Clear denominators so each equation specialises to a
+nonzero polynomial on a dense open. On the finite cover
+of a dense open of $X$ carrying the coefficients, their
+relation holds identically. Shrinking the open if needed,
+every point below has a lift satisfying the specialised
+relation with the normalised entry one. This contradicts
+avoidance of the corresponding system. In particular
+the relative dimension is positive. We can work over
+the relative constant field for generic jet calculations,
+since characteristic zero extensions are separable.
+
+Only finitely many hyperplane choices and uniformly bounded
+heights are involved in each specialisation of finitely
+many systems. More precisely, every specialised row has
+height $O_\epsilon(H)$ by the elementary height bound for
+a root of a polynomial, with degree bounded in terms of
+the systems. For $k$-points a row defined over an extension
+can be replaced by a nonzero row over $k$ of height
+$O_\epsilon(H)$ whose kernel contains the original
+$k$-solutions. For instance normalise one entry to one
+and take the trace to $k$ from the field generated by
+the entries, a sum of boundedly many conjugates.
+
+\subsection{The slope calculation with a discriminant}
+
+The proof of Proposition~\ref{quot} gives
+\[
+ \alpha\cdot M_f\le \delta+\sum_{F\in\mathcal R_f} N_F
+\]
+for every fixed rational quotient. All height errors
+are still $O(h_\ell+1)$ before multiplication by the
+arbitrary precision. At the excluded rational primes
+the sum of normalised logs over primes above them is
+uniformly bounded. Local lower bounds for effective
+divisors persist over extensions by using projective
+height presentations.
+
+Under the hypotheses of Section~\ref{adapt}, the sum
+of the positive slopes of $\mathcal C$, counted with
+multiplicities, is now at most $\delta$. To see this,
+if all slopes are nonnegative use the identity map.
+If all are nonpositive the assertion is automatic.
+Otherwise use the same positive part of $\mathcal T$
+as in Theorem~\ref{slope}. Its annihilator has degree
+equal to precisely the positive slope sum of
+$\mathcal C$, since the remaining slopes of $\mathcal T$
+are nonpositive. Apply the displayed quotient inequality
+and Lemma~\ref{sat}.
+
+Let $\mathcal C_{\rm rel}$ be the torsion-free quotient
+of $\mathcal C$ by the saturated generic base differentials
+from $S$. The kernel has nonnegative degree, in fact
+degree zero. On the smooth locus above the generic base
+the ordinary pulled back base forms are a subbundle,
+including at the generic point of every horizontal boundary
+component after resolving $X$ and the boundary. Indeed
+the component and $X$ are generically smooth over $S$,
+so in relative coordinates the normal variable is a
+fibre coordinate. Adaptation does not change the base
+directions there. Choose a rational frame of differentials
+on a smooth open of $S$. The divisor of its wedge as a
+generator of the saturated base determinant is supported
+on vertical components, and the same is true on the cover.
+Any fixed effective vertical divisor downstairs has
+$\alpha$-degree zero. It is dominated by the pullback of
+a parameter hypersurface of sufficient multiplicity
+not containing $S$, and $\alpha\cdot M=0$. The assertion
+on the cover follows by pushforward. These arguments
+include the case of constant parameters with zero kernel.
+Every subsheaf of $\mathcal C_{\rm rel}$ lifts to a
+subsheaf of $\mathcal C$ containing this kernel. Its
+degree is at most $\delta$, so
+$\mu_{\max}(\mathcal C_{\rm rel})\le\delta$.
+
+\subsection{Relative Wronskians}
+
+Take a resolution with a reduced normal crossings boundary
+containing the zero divisors of all the homogenised
+evaluation forms $L_i(a,x)$ of class $M+L$. Also include
+the parameter hyperplane at infinity. Carry out
+Lemma~\ref{separate} exactly as before. On the smooth
+generic fibre use Lemma~\ref{tensor} with the relative
+parameters. Equivalently form jets along the fibres on
+the smooth locus. Independence just proved gives a
+nonzero tensor. Two choices of basis multiply it by
+a determinant in the parameter function field, of order
+zero on every horizontal divisor. The resulting section
+is rational on the total space, and the estimate
+\eqref{jetest} holds at every horizontal boundary component,
+since its local parameter can be chosen among the relative
+coordinates. Poles elsewhere can only be vertical.
+
+Apply Proposition~\ref{cost} with this relative tensor and
+$\mathcal C_{\rm rel}$, using reflexive hulls. At a
+horizontal component its adapted frame is the same as
+the frame used in \eqref{generator} modulo the base
+differentials. Extend the morphism after allowing a
+fixed effective vertical divisor for the other poles.
+This has zero slope cost, also after further pullback.
+The largest slope of the target is bounded by
+$\delta\sum k_j\le\binom n2\delta$. We obtain
+\[
+ n+\sum_{F\ {\rm horizontal}} C_F
+        \ge-\binom n2\delta .
+\]
+
+The local sums calculated on this model use the
+homogenised evaluation sections. Their local heights
+differ from $u_{vi}$ by
+$\log\|(1,a_\ell)\|_v$ up to the usual bounded errors
+for fixed presentations. This shift is common to the
+entire local basis and its total is $o(h_\ell)$.
+By translation in \eqref{defg} it does not affect the
+normalised conclusion. Terms from vertical divisors
+of the evaluation forms have total height $o(h_\ell)$.
+More explicitly, at good primes delete their nonnegative
+order contributions before evaluating $G_n$. This changes
+the total by $o(h_\ell)$ since each local maximum and
+each sorted entry is Lipschitz in the maximum norm, giving
+Lipschitz constant $n$ for $G_n$. At the finitely many
+other places use the local height lower bounds and
+$\alpha\cdot F=0$ for all vertical components. The same
+arguments apply when the parameter chart is changed on
+a resolution.
+
+We can now use the single-contact and multiple-contact
+estimates of Proposition~\ref{gen} on the horizontal
+components without alteration. The initial boundary
+height is $O(h_\ell+1)$ since $M+L$ is big.
+We obtain
+\[
+ \limsup_\ell\Phi(x_\ell,I_\ell)/h_\ell
+           \le n+\binom n2\delta.
+\]
+This contradicts the violating sequence and proves
+Theorem~\ref{movingmain}.
+
+\section{Removing linear exceptions in arbitrary rank}
+
+Here is a general implication independent of the geometry.
+The number of coordinates in this section is $N$. Put
+$n=N-1$. Given $x$ on $\sum_i x_i=0$ with no nonempty
+proper vanishing subsum, at each finite prime make the
+coordinate orders primitive and discard one zero. Write $a_p$
+for the remaining list of length $n$.
+
+\begin{theorem}\label{generalabc}
+Suppose Theorem~\ref{rmain} holds for all lists in ranks
+up to $n$ over $k$. Then
+\[
+ h(x)\le(1+\epsilon)\sum_p\lambda_p E_n(a_p)+O_{k,N,\epsilon}(1)
+\]
+for all these $x$. In particular, under Input V the assertion
+holds for every $N\ge3$, giving
+Conjecture 3 of \cite{granville} over $\Q$.
+\end{theorem}
+
+We first control how much is lost by selecting independent
+coordinates on a linear space. Let $V$ be a vector subspace
+of the sum hyperplane, of dimension $q$, containing a point
+with no vanishing proper subsum. Put $m=N-q$ and let $C$
+be an $m$ by $N$ relation matrix of full row rank with
+kernel $V$. Write $C_i$ for its columns. They are nonzero
+since the sum relation is in its row space. Primal bases of
+the coordinate restrictions on $V$ are complements of column
+bases of $C$, by solving $Cx=0$ for the omitted entries.
+
+\begin{lemma}\label{gram}
+There is a homogeneous polynomial $P_V$ of degree $m-1$
+nonzero on a dense open of $V$ such that, for $x\in V$
+off its zeros and off the coordinate hyperplanes,
+\begin{equation}\label{omitted}
+ \sum_v\nu_v\min_{J}\sum_{i\in J}
+ \log\frac{\|x\|_v}{|x_i|_v}\le (m-1)h(x)+O_V(1),
+\end{equation}
+where $J$ runs over column bases of $C$.
+\end{lemma}
+\begin{proof}
+For $m=1$ the left side vanishes. Otherwise choose a
+column basis, changing rows to make its columns the unit
+vectors. Join two basis indices if they occur with nonzero
+coefficients in a common column. This graph is connected.
+Otherwise columns are partitioned by components. The
+all-ones row, written as a linear combination of rows of
+$C$, can be restricted to a component by retaining just the
+rows there. This would give a proper subsum vanishing on
+$V$. Order the basis so each $j<m$ has a neighbour of
+larger index, by a rooted spanning tree.
+
+For a column vector $c$ with $c^t C_i\ne0$ define
+\[
+ H(x,c)=\sum_i \frac{x_i}{c^t C_i} C_i C_i^t .
+\]
+On $V$ this symmetric matrix kills $c$. We claim that for
+a fixed $c$ over $k$ it has generic rank $m-1$ on $V$.
+To see this take $c_j=t^{m-j}$ and group the columns by
+last nonzero index $j$. For $j<m$ the corresponding linear
+form
+\[
+ B_j(x)=\sum_{\mathrm{last}(i)=j} C_{ji}x_i
+\]
+is nonzero on $V$. If it vanished, its coefficients would
+be in the row space of $C$. Its values on the unit columns
+would force this row to be row $j$, impossible since some
+column containing $j$ has a larger last index.
+
+Multiply row $j<m$ of the leading $(m-1)$ by $(m-1)$
+block of $H$ by $t^{m-j}$. As $t\to0$, a column with
+last index below $j$ contributes nothing to row $j$.
+A larger last index gives limit zero. Columns ending at
+$j$ give a lower triangular limit with diagonal $B_j(x)$.
+The determinant is therefore not identically zero on $V$.
+Specialise $t$ outside the finitely many bad values in
+the infinite field $k$. With $c_m=1$, the adjugate on $V$
+is $P_V(x)cc^t$ where $P_V$ is the leading minor.
+
+At each place choose $i$ with $|x_i|_v=\|x\|_v$. The
+matrix determinant identity yields
+\[
+ \det(H(x,c)+C_i C_i^t)=(c^t C_i)^2 P_V(x).
+\]
+Cauchy--Binet and $\det H=0$ express this as a fixed
+linear combination of products $\prod_{j\in J\setminus\{i\}}x_j$
+over column bases $J$ containing $i$. Thus
+\[
+ \min_J\sum_{j\in J}\log\frac{\|x\|_v}{|x_j|_v}
+ \le\log\frac{\|x\|_v^{m-1}}{|P_V(x)|_v}+O_v(1)
+\]
+with zero error at almost all places. Sum by the product
+formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{generalabc}]
+Choose $V$ initially the sum hyperplane. At each place
+use a primal basis complementary to a minimizing $J$
+of \eqref{omitted}. The ordinary local sum over these
+primal bases is at least $(q+1)h(x)-O(1)$ globally.
+Here we may use the ambient norm on $V$, as replacing it
+by any fixed coordinate norm changes the total by $O(1)$.
+At finite primes the change is a common shift of the
+primal valuations and leaves their weight unchanged.
+A minimizing $J$ contains an index of order zero after
+normalisation, since a unit coordinate column is nonzero
+and can be exchanged into a basis. Consequently the
+primal list is a sublist of $a_p$ up to permutation.
+Lemma~\ref{partition} bounds its weight by $E_n(a_p)$.
+
+The subspace inequality in rank $q$ now gives the claimed
+estimate after absorbing the small height error. Its
+linear exceptions have smaller span. The equation
+$P_V=0$ can also be handled by smaller spans, as follows.
+In the proof of Lemma~\ref{gram}, off the union of the
+hyperplanes $B_j(x)=0$, the leading minor as a function
+of $t$ is not identically zero. After clearing its fixed
+denominators it has bounded degree independent of $x$.
+Choose more distinct admissible values of $t$ than this
+degree. One of the corresponding finitely many polynomials
+is nonzero at $x$, and the constants are uniform. Thus
+only the proper linear subspaces $B_j=0$ need be added
+to the linear exceptions. Recurse on their spans, discarding
+spaces with a forced vanishing subsum. Rank one costs only
+a constant. This proves the theorem.
+\end{proof}
+
+\section{Successive minima with a single valuation cost}
+
+At every place select a basis $(L_{vi})_{i=1}^n$ of a fixed
+finite spanning list as before. Assign real weights
+$\alpha_{vi}$ at infinity and weights
+$\alpha_{pi}=\gamma_p a_{pi}$ for arbitrary integers
+$a_{pi}$ at finite primes. Assume all finite weights are
+zero outside a finite set which may vary. Let $\ell_j$
+be the least $t$ allowing $j$ independent vectors over $k$
+satisfying
+\begin{equation}\label{body}
+ \log |L_{vi}(x)|_v\le {\bf1}_{v\mid\infty}t-\alpha_{vi}
+ \qquad\text{for every }v,i.
+\end{equation}
+Use $\log 0=-\infty$. Write $P(j)=\sum_{i\le j}\ell_i$,
+with $P(0)=0$ and linear interpolation. Define
+\begin{align*}
+ c(W)&=\sum_v\nu_v\max_J\sum_{i\in J}\alpha_{vi},\\
+ B&=\sum_v\nu_v(\max_i\alpha_{vi}-\min_i\alpha_{vi}),
+ &\mathcal E&=\sum_p\lambda_p E_n(a_p),
+\end{align*}
+where $J$ indexes a basis of the restrictions to the
+$k$-space $W$, and $c(0)=0$. Write $\Pi$ for the lower
+convex envelope of $(\dim W,c(W))$. Use the greedy choice
+of rows on $W$ in decreasing weight order, with consistent
+ties at each place, to define $\mathcal E(W)$ by the
+same formula with the selected sublist and rank $\dim W$.
+Ties do not change the sorted weights. Put
+$\mathcal E(0)=0$. Let $\Pi_G$ be the lower convex
+envelope of $(\dim W,c(W)-\mathcal E(W))$.
+The subtraction must use the sublist selected on $W$.
+
+\begin{theorem}\label{polygon}
+Under Input V, in arbitrary rank and for any $\eta>0$,
+\begin{equation}\label{poly}
+ \Pi(t)-\mathcal E\le\Pi_G(t)\le P(t)+\eta B+C_\eta,
+ \qquad P(t)\le\Pi(t)+C \qquad(0\le t\le n).
+\end{equation}
+The constants depend only on the fixed field, list and
+indicated precision. In particular
+\begin{equation}\label{first}
+ \min_{W\ne0}\frac{c(W)-\mathcal E(W)}{\dim W}
+       \le\ell_1+\eta B+C_\eta .
+\end{equation}
+All vertices of $\Pi$ are given by a fixed finite collection
+of subspaces. At any vertex the minimizer is unique and the
+minimizers form a flag. If $\ell_{j+1}-\ell_j>2D_\eta$
+with $D_\eta=\mathcal E+\eta B+C'_\eta$ for a sufficiently
+large constant, then $j$ is a vertex and its minimizer is
+the span of the short vectors at $\ell_j$.
+\end{theorem}
+
+In particular the lower polygon uses all partial basis
+costs. Its first slope is the minimum in \eqref{first}.
+The coefficient of $\mathcal E$ in the polygon bound is
+one for the full flag. For example in rank four a single
+varying set of primes costs at most six times its normalised
+logarithmic radical throughout the polygon. This is a
+uniform upper bound. Section~\ref{newgap} obtains the best coefficient on
+the support at each index.
+
+
+\subsection{Finite patterns and volume}
+
+For fixed forms there are only finitely many patterns
+of ranks on $W$ of all subsets of the list. Choose a
+representative of each occurring pattern. Greedy selection
+is determined by this pattern and the ordering, so these
+representatives suffice for $c$ and $\mathcal E(W)$.
+The rank of a prefix on $W$ is the dimension of the image
+of $W$ under a fixed linear map, hence submodular. Expressing
+each local maximum as the smallest weight times dimension
+plus successive nonnegative differences times prefix ranks
+shows that $c$ is submodular. For any supporting slope
+$\mu$ strictly between the two adjacent slopes at a vertex,
+minimizers of $c(W)-\mu\dim W$ are closed under sums and
+intersections. They have the same dimension so coincide.
+For $\mu<\mu'$ with minimizers $W,V$ respectively, compare
+with $W\cap V$ and $W+V$ respectively. Submodularity forces
+$(\mu'-\mu)\dim(W/(W\cap V))\le0$, proving nesting.
+In particular the chosen representatives include all
+vertex spaces.
+
+For any fixed $W$ of dimension $j$ the restricted minima
+satisfy
+\begin{equation}\label{vol}
+ P(j)\le\sum_{i=1}^j\ell_i(W)\le c(W)+O_W(1).
+\end{equation}
+Choose fixed coordinates on $W$ and use the square matrix
+of greedy rows at each place. Every omitted row is a
+combination of selected rows of at least its weight.
+All coefficient and determinant losses are bounded at
+the finitely many exceptional places and absent elsewhere
+since there are only finitely many matrices. Thus the
+product of local volumes at $t=0$ is at least
+$\exp(-d_k c(W)-O_W(1))$, using unit integral cubes at
+finite places and Lebesgue measure at infinity. The finite
+radii and any local shrinkages there belong to the value
+group so there is no rounding cost. The finite conditions
+give a lattice whose covolume is a field constant divided
+by the product of finite volumes, by indices and the Chinese
+remainder theorem. Apply Minkowski's second theorem
+\cite[Theorem 2]{mink} in
+real dimension $d_k j$. The real logarithmic minimum at
+index $(i-1)d_k+1$ is at least $\ell_i(W)$, since the
+real span of a $k$-space of dimension $i-1$ has dimension
+at most $(i-1)d_k$. This proves \eqref{vol}. Convexity
+and the finite representatives prove the upper bound.
+
+Put $M=\sum_v\nu_v\min_i\alpha_{vi}$. Inverting each local
+basis gives $0\le h(x)\le t-M+O(1)$ for nonzero feasible
+$x$. By \eqref{vol} on the full space and
+$\ell_1\ge M-O(1)$ we get
+$\ell_n\le M+nB+O(1)$. Thus any vector used at one of
+the minima has height at most $nB+O(1)$. A common scalar
+shift at any set of places introduces no loss proportional
+to the shift.
+
+\subsection{Descent through a quotient}
+
+For $W\subset V$ the greedy rows on $W$ form a subset
+of those on $V$. Independence of a row from its predecessors
+on $W$ implies the same on $V$. Denote the cost of the
+additional rows, using $E_r$ on their weights at finite
+places, by $\mathcal E(V/W)$, where $r=\dim V-\dim W$.
+This notation refers to the given local bases. Along
+a flag the additional sets partition the local row list.
+
+\begin{lemma}\label{step}
+For a fixed $W$ of dimension $j<n$ and fixed $\delta>0$,
+let $x\notin W$ be feasible at $\ell_{j+1}$. There is
+a $V$ containing $W$ and $x$, drawn from a fixed finite
+list depending on $W$ and $\delta$, such that
+\begin{equation}\label{stepineq}
+ c(V)-c(W)\le r\ell_{j+1}+
+    \mathcal E(V/W)+\delta n B+O_\delta(1).
+\end{equation}
+The implied constant may depend on $W$.
+\end{lemma}
+\begin{proof}
+Start with the full space as $V$. In fixed adapted
+coordinates write $x=U_0 y+U_1 z$, where $U_0$ gives a
+basis of $W$ and $z\ne0$ has $r$ coordinates. From each
+additional greedy row subtract the combination of preceding
+$W$ pivots agreeing with it on $W$, and evaluate the result
+on $U_1$. This gives a basis of quotient forms $M_{vi}$
+from a fixed finite list. Write $\beta_{vi}$ for the
+weights of the additional rows. Then
+\[
+ \sum_v\nu_v\sum_i\beta_{vi}=c(V)-c(W),\qquad
+ \log|M_{vi}(z)|_v\le {\bf1}_{v\mid\infty}\ell_{j+1}
+                    -\beta_{vi}+b_v ,
+\]
+where $b_v\ge0$ has bounded weighted sum and at finite
+places is a multiple of $\gamma_v$. Only preceding
+weights are used in each subtraction.
+
+Apply Theorem~\ref{rmain} in rank $r$ with precision
+$\delta$ to this fixed list. Rank one needs only the
+product formula. Outside the exceptional subspaces,
+monotonicity and translation of $G_r$ give
+\begin{align*}
+ (r+\delta)h(z)+O_\delta(1)
+ &\ge\Phi(z,I)\\
+ &\ge r h(z)-r\ell_{j+1}+c(V)-c(W)
+       -\mathcal E(V/W)-O(1).
+\end{align*}
+Here finite targets need not have smallest entry zero.
+As $h(z)\le h(x)+O_{V,W}(1)$, this proves
+\eqref{stepineq}. If $z$ is exceptional, replace $V$
+by the inverse image of the corresponding proper subspace
+in $V/W$, keeping $W$ and $x$. The dimension decreases,
+and each step has finite branching for the chosen
+precision. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{polygon}]
+Starting from zero and taking any feasible vector outside
+the current space at each indicated minimum gives a flag
+ending at $k^n$. All choices of flag spaces are in a finite
+set for a fixed $\delta$. The first step gives \eqref{first}.
+At a step from dimension $j$ to $l=j+r$, for
+$t=j+\theta r$ with $0\le\theta\le1$,
+\[
+ \Pi(t)-P(t)\le c(W)-P(j)+
+   \theta\big(\mathcal E(V/W)+\delta nB+O_\delta(1)\big).
+\]
+Indeed $\Pi$ lies below the chord of the two costs and
+$P(t)\ge P(j)+(t-j)\ell_{j+1}$. At $\theta=1$ the
+same bound holds for $c(V)-P(l)$. Induction and
+Lemma~\ref{partition} give \eqref{poly} with
+$\delta=\eta/n^2$.
+
+For the stronger lower bound at the adjusted polygon,
+Lemma~\ref{partition} gives
+$\mathcal E(V)\ge\mathcal E(W)+\mathcal E(V/W)$.
+Subtract the adjusted costs at the two ends of the step
+before interpolating. Explicitly
+\[
+ \Pi_G(t)-P(t)\le c(W)-\mathcal E(W)-P(j)
+        +\theta\big(\delta nB+O_\delta(1)\big),
+\]
+and the same upper bound holds at the right endpoint
+for $c(V)-\mathcal E(V)-P(l)$. Iteration proves the
+middle inequality of \eqref{poly}. The first follows
+from $\mathcal E(W)\le\mathcal E$ for every $W$.
+
+The slopes of $\Pi$ differ from the corresponding minima
+by at most $D_\eta$ by subtracting consecutive errors in
+\eqref{poly} and increasing the constant. Thus a gap as
+in the theorem implies a vertex. For its fixed representative
+$W$ of dimension $j$, the last restricted minimum is
+at most $\ell_j+D_\eta$ by \eqref{vol} and the lower bound,
+since the preceding restricted minima dominate the ambient
+ones. Hence $W$ is contained in the span at every threshold
+strictly between $\ell_j+D_\eta$ and $\ell_{j+1}$.
+That span is the span at $\ell_j$ and has dimension $j$.
+\end{proof}
+
+\subsection{Uniform version for moving lists}
+
+\begin{theorem}\label{movingpoly}
+In the notation of Theorem~\ref{movingmain} and under its
+hypotheses, uniformly over the lists, bases, fields and
+weights, one has
+\begin{align}
+ \Pi(t)-\mathcal E &\le \Pi_G(t),\nonumber\\
+ \Pi_G(t)&\le P(t)+\binom n2\mathfrak d(k)
+                    +\eta B+C_\eta H,\label{mpoly}\\
+ P(t)&\le\Pi(t)+\tfrac{t}{2}\mathfrak d(k)+C H.\nonumber
+\end{align}
+Here the constants depend on $n,R,D$ and the indicated
+precision. In particular for fixed $k$ the valuation
+cost remains the same for moving forms of height $o(B)$.
+\end{theorem}
+\begin{proof}
+First, each vertex of $\Pi$ has a representative of
+height $O(H)$, measured in Pl\"ucker coordinates.
+Work initially over an algebraic closure, taking the
+local weights as fixed real coefficients on the rank
+functions. Submodularity and the supporting slope argument
+give uniqueness at every vertex just as before. Thus
+each vertex space is Galois invariant and descends to
+$k$. The envelope over $k$ coincides with the geometric
+one.
+
+Here is a uniformity detail about the height assertion.
+There are only finitely many restriction rank patterns.
+For each one, the pairs of a list and a space with this
+pattern are a constructible subset of the product of the
+list parameter space and a Grassmannian, given by rank
+conditions over $\Q$. At any vertex the geometric fibre
+for its pattern is a singleton, since the cost is determined
+by the pattern. By constructibility of images, the
+parameter locus with exactly one solution is constructible
+(use pairs of distinct solutions to detect nonuniqueness).
+On a finite stratification of that locus the solution
+is a rational function of the parameters. Indeed on
+an irreducible stratum, a dominating component of the
+graph is generically one-to-one, hence birational in
+characteristic zero. Restrict to a dense open and continue
+on the complement by Noetherian induction. Fixed rational
+functions give the claimed bound by the usual polynomial
+height estimate. This argument only concerns the ordinary
+polygon, for which we proved uniqueness.
+
+In fixed normalised charts on such a vertex space use
+a basis of height $O(H)$ obtained by dividing Pl\"ucker
+coordinates by a nonzero minor. All matrix inversions,
+pivot coefficients and local determinant losses in
+\eqref{vol} now contribute $O(H)$ in total, since the
+number and sizes of possible minors are bounded. The
+covolume contributes precisely
+$j\mathfrak d(k)/2+O_D(1)$ in the upper bound for
+rank $j$, using the real covolume
+$2^{-r_2}|\operatorname{disc} k|^{1/2}$ of the ring of
+integers with $r_2$ complex places. Thus interpolation
+gives the last line of \eqref{mpoly}.
+
+For the other direction, the inverse frame estimate now
+gives $\ell_1\ge M-O(H)$ with
+$M=\sum_v\nu_v\min_i\alpha_{vi}$. Consequently
+$h(x)\le nB+n\mathfrak d(k)/2+O(H)$ on all the
+vectors used, by the volume estimate on the whole space.
+We may suppose $\mathfrak d(k)\le 2nB$ for $n\ge2$,
+since otherwise $P(t)\ge tM-O(H)$ and
+$\Pi_G(t)\le t(M+B)$ already suffice. The rank-one
+assertion follows directly from the product formula for
+the lower estimate. Use $h(x)\le(n+n^2)B+O(H)$.
+
+Repeat the quotient descent starting with spaces of
+height $O_\delta(H)$. Adapted bases, quotient projections
+and the finite list of all possible pivot operations
+use $O_\delta(H)$ heights, by fixed-size minor formulas.
+The sum of local elimination losses is also
+$O_\delta(H)$. Apply Theorem~\ref{movingmain} in quotient
+rank $r$. Each linear exception permits descent to a
+space of height $O_\delta(H)$ by the specialisation and
+trace bounds. The process has depth bounded in terms of
+$n$ even over all flag steps. On each successful step
+the right side of \eqref{stepineq} becomes
+\[
+ r\ell_{j+1}+\mathcal E(V/W)+
+ \binom r2\mathfrak d(k)+\delta(n+n^2)B+O_\delta(H).
+\]
+The rank increments sum to $n$, hence the sum of their
+binomial coefficients is at most $\binom n2$.
+The adjusted chord argument and a sufficiently small
+fixed $\delta$ prove \eqref{mpoly}.
+\end{proof}
+
+\section{Sharp gaps and the cost at every polygon index}\label{newgap}
+
+Write
+\[
+  S=\{p\text{ finite}:\max_i a_{pi}>\min_i a_{pi}\},
+   \qquad R_S=\sum_{p\in S}\lambda_p .
+\]
+This section concerns the optimal coefficient on $R_S$.
+The answer for a partial sum is smaller than the full
+Wronskian cost. We derive it directly from the slope
+bound in Section~\ref{adapt}. We will only differentiate
+one column of a frame once.
+
+\begin{theorem}\label{gaptheorem}
+Assume Input V and fix the field and the list.
+For each $\eta>0$ there is $C_\eta$ such that if
+\begin{equation}\label{onegap}
+          \ell_{j+1}-\ell_j> R_S+\eta B+C_\eta,
+          \qquad 1\le j<n ,
+\end{equation}
+then $j$ is a vertex of $\Pi$ and its minimising space
+is the span of the short vectors at $\ell_j$.
+For every $0\le j\le n$,
+\begin{equation}\label{quadraticcost}
+     -C\le\Pi(j)-P(j)\le
+        \frac{j(n-j)}{2}R_S+\eta B+C_\eta .
+\end{equation}
+In fact if $a\le j\le b$ are consecutive cuts at gaps
+satisfying \eqref{onegap}, with endpoints zero and $n$
+also inserted, then
+\[
+   \Pi(j)-P(j)\le
+   \frac{(j-a)(b-j)}2(R_S+\eta B+C_\eta)+O_\eta(1).
+\]
+The coefficient one in the gap threshold and the
+coefficient $j(n-j)/2$ for every interior index are
+best possible, even over $\Q$. One family attains all
+the coefficients simultaneously under Input V.
+\end{theorem}
+
+For example, the bounds on the radical cost at indices
+one through four in rank five are $2,3,3,2$. They can
+be combined by taking a minimum with the separate
+profile estimate \eqref{poly}. We do not claim a
+pointwise least profile function for each interior index.
+
+\begin{lemma}\label{framegap}
+Fix $j$ and $\eta>0$. For a sufficiently large
+constant in \eqref{onegap} the indicated spans come
+from a finite collection of $j$-spaces.
+\end{lemma}
+
+\begin{proof}
+If not, take a sequence with distinct spans and the
+constant tending to infinity. Choose independent
+vectors $x_i$ feasible at their corresponding $\ell_i$.
+Such a nested choice follows by extending a basis at
+each of the distinct minima. The positive gap makes
+the span up to $j$ intrinsic. The height bounds after
+\eqref{vol} give $B\to\infty$ and $h_i=h(x_i)=O(B)$.
+Take a generic subsequence of the projective frames in
+a minimal irreducible locus
+$Y\subset(\PP^{n-1})^n$ over $\overline{\Q}$.
+The map to the span of the first $j$ columns is nonconstant.
+
+On a smooth model write $L_i$ for the individual
+hyperplane bundles and $X_i$ for local lifts of the
+generic projective columns. For some $r\le j<s$
+the one-form
+\[
+ \omega=\det(X_1,\ldots,X_{s-1},dX_r,X_{s+1},\ldots,X_n)
+ \quad\text{with values in}\quad
+ L_*=\sum_i L_i+L_r-L_s
+\]
+is nonzero. Indeed all these components divided by
+the frame determinant are the entries of the differential
+of the span map in the moving frame. In characteristic
+zero a nonconstant rational map has nonzero differential.
+Changes of lift introduce no derivative term in the
+determinant since the column $X_r$ is still present.
+The section is regular on a smooth model mapping to $Y$.
+
+For each possible row basis $I$, form all products in
+the determinant expansion in that basis after replacing
+column $s$ by column $r$ without differentiating.
+Keep individual products, ignoring signs. Omit
+identically zero products. At least one remains in
+each basis because $\omega\ne0$, and differentiation
+of an identically zero factor gives zero. These
+products are sections of $L_*$. Principalise their
+base ideal for each basis simultaneously \cite[Theorem 1.0.1]{wlod} and resolve
+the union of their zero divisors to simple normal
+crossings. This is a fixed finite set of ideals.
+Write $X_0,\Delta_0$ for the resulting model and
+boundary. For the moment fix an integer $H_0\ge1$
+and apply Lemma~\ref{separate} with this bound to
+obtain $X,\Delta$. Principalisation persists under
+pullback.
+
+Let $B_I$ be the common zero divisor of the products
+for $I$ on $X$. It has the minimum of their orders at
+each divisor, and the residual sections have no common
+zero. Put
+\[
+    b_F=\max_I\ord_F B_I,\qquad
+    B_*=\sum_{F\subset\Delta}b_F F.
+\]
+The logarithmic coefficients of $\omega$ vanish to
+order at least $b_F$ at $F$. Indeed write the expression
+in any constant row frame, multiplying by its nonzero
+determinant. The differential of a local factor is the
+factor times its logarithmic differential, regular
+in the logarithmic bundle wherever the factor has
+its zeros in the boundary. This gives the bound
+for every $I$ separately. If $b_F=0$ the ordinary
+regularity of $\omega$ also gives zero residue at $F$.
+
+Use the limits of Section~\ref{seq} with normalising
+denominator $B$. Here $\sum L_i$ is big and its height
+is $O(B)$, which suffices for the proofs of the
+height and slope bounds. If the limiting numerical
+class is zero then $N_F=0$ as well and the following
+inequality is immediate. Otherwise repeat
+Proposition~\ref{cost} with this single differential:
+\begin{equation}\label{frameupper}
+ \lim\frac{h_{B_*}-\sum_{b_F>0}N^{(1)}(F)}{B}
+        \le \lim\frac{\sum_i h_i+h_r-h_s}{B}.
+\end{equation}
+Indeed in the adapted lattice we lose at most
+$1-\theta_F$ in the order at $F$ if $b_F>0$,
+and nothing if $b_F=0$. Thus the line mapping to
+$\mathcal C$ is the pullback of
+$B_*-L_*-\sum_{b_F>0}(1-\theta_F)F$, with denominators
+cleared as before. Let the coefficients increase to
+$\beta_F$. We take subsequences for the displayed limits.
+\emph{The local lower bound.}
+For the actual representatives put
+\[
+ \tau_{vi}=\log\|x_i\|_v-{\bf1}_{v\mid\infty}\ell_i,\qquad
+ q_v=\sum_l\alpha_{vl}+\sum_i\tau_{vi}
+                  +\tau_{vr}-\tau_{vs}.
+\]
+Each product for the chosen basis has local height at
+least $\nu_v q_v$, by adding its $n$ feasibility
+inequalities. The minimum of the local heights is
+the local height of $B_{I_v}$ up to summable fixed
+errors. This follows by dividing out the common divisor
+and using the residual base-point-free system. Since
+$B_*\ge B_{I_v}$, the same lower bound holds for
+$B_*$. These comparisons are equalities or inequalities
+without error at good finite primes. The normalised
+truncated terms at the fixed excluded primes cost $O(1)$.
+A fixed extension used for a model changes the normalised
+support weight by at most $O(1)$, with the original
+choices repeated above each place.
+
+At a good prime outside $S$ all the weights equal
+some $\alpha_p$, and the basis is unimodular, so that
+$\tau_{pi}\le-\alpha_p$ and $q_p\le0$. Even after
+subtracting one count for each component with positive
+$b_F$ the local height of $B_*$ is nonnegative. At
+a good prime in $S$ meeting at most one component,
+the loss is at most $\lambda_p$. At the remaining
+primes bound the loss by the number of components
+met times $\lambda_p$. At most $\dim X$ components
+meet at a point. By Lemma~\ref{separate} the excess
+loss over the first count is therefore at most
+\[
+      \frac{\dim X}{H_0}h_{\Delta_0}+O_{H_0}(1).
+\]
+Here the height of the \emph{initial} boundary is
+$O(B)$ independently of $H_0$. Thus the left side
+of \eqref{frameupper} is at least the limiting value of
+\[
+ \frac{\sum_v\nu_v q_v-R_S}{B}-O(1/H_0)
+ =\frac{c(k^n)-P(n)+\sum_i h_i+h_r-h_s+
+                \ell_s-\ell_r-R_S}{B}-O(1/H_0).
+\]
+All errors from fixed local presentations disappear
+in the limit. By \eqref{vol}, $c(k^n)-P(n)\ge-O(1)$.
+Comparing with \eqref{frameupper} gives
+$\limsup(\ell_s-\ell_r-R_S)/B\le O(1/H_0)$,
+where one may start on a subsequence attaining the
+limsup. Taking $H_0$ sufficiently large contradicts
+\eqref{onegap}. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the bounds in Theorem~\ref{gaptheorem}]
+At a cut given by the lemma the short space $W$ has
+$c(W)=P(j)+O_\eta(1)$. The upper bound on $P(j)$
+is \eqref{vol}. For the reverse use the determinant of
+the $j$ short vectors in fixed coordinates on $W$,
+tested against the greedy rows. The product formula
+and the determinant losses for the finite collection of
+spaces give $c(W)\le P(j)+O_\eta(1)$. The same reasoning
+applies at the two endpoints.
+
+Increase the gap constant if necessary. Since
+$\Pi(j)\le c(W)$ and $\Pi(i)\ge P(i)-O(1)$ for every
+$i$, the second difference at $j$ of $\Pi$ is strictly
+positive. Its vertex minimiser $W'$ is one of the
+fixed representatives in Theorem~\ref{polygon}. By
+\eqref{vol} its last restricted minimum is at most
+$\Pi(j)-P(j-1)+O(1)\le\ell_j+O_\eta(1)$. This is
+strictly below $\ell_{j+1}$, so $W'=W$.
+
+Between consecutive cuts, $\Pi$ is below the chord
+through its endpoint values. The difference between
+the endpoint chord of $P$ and $P$ vanishes at both
+ends and has negative second difference at most
+$R_S+\eta B+C_\eta$ in the sense that
+$2d_i-d_{i-1}-d_{i+1}\le R_S+\eta B+C_\eta$.
+Compare with the quadratic in the theorem, which
+has equality. Discrete convexity gives the asserted
+bound. Rescale $\eta$ by a fixed rank factor to get
+\eqref{quadraticcost}.
+\end{proof}
+\begin{proof}[Proof of sharpness]
+Put $d=n-1$ and identify $\Q^n$ with the binary
+forms of degree $d$ in $U,V$. For $m\to\infty$ put
+$t=1+2^m$, $h_0=\log t$ and $l=m\log 2$.
+Use the coefficient rows in $U^{d-i}V^i$ for
+$0\le i\le d$ at all places except two. Use the
+coefficient rows in $(U+V)^{d-i}V^i$ at two.
+Set the weights to
+\[
+  (d-i)h_0 \text{ at infinity},\qquad
+  i\ord_p(t)\log p \text{ at odd primes},\qquad
+  i l \text{ at two}.
+\]
+Thus $B=d(2h_0+l)$ and
+$R_S=\log 2+\log\operatorname{rad}(t)\le h_0+\log 2$.
+
+For each of the three groups remove the scale factor
+$h_0,h_0,l$ respectively, combining the odd primes.
+The three increasing filtrations by weight at most
+$q$ on the vector space of forms are the multiples
+of $V^{d-q},U^{d-q},(U+V)^{d-q}$ respectively.
+The largest weight sum on a $j$-space is determined
+by this filtration alone, since the rank of the rows
+of weight above $q$ is $j$ minus the dimension of
+intersection with the indicated subspace. Any two
+of these filtrations are opposite. Indeed take as
+variables the two independent linear factors and
+use their monomial basis. The corresponding weights
+at each monomial sum to $d$. A single nonsingular
+$j$-row minor on the given space therefore shows that
+the two maximum sums add to at least $jd$. Adding
+the three inequalities and using $h_0-l=o(1)$ gives
+$c(W)\ge3jd h_0/2-O_n(1)$. The chord between the
+endpoints gives the reverse bound for the polygon,
+so $\Pi(j)=3jd h_0/2+O_n(1)$.
+
+For $0\le i\le d$ use the independent vectors
+\[
+            (U+tV)^{d-i}(t\,2^m V)^i .
+\]
+They meet all finite targets by expansion, using
+$U+tV=(U+V)+2^m V$ at two. Their archimedean
+levels are at most $d h_0+i l+O_n(1)$. The sum
+of those bounds without the constants equals
+$c(\Q^n)=\binom n2(2h_0+l)$. The determinant lower
+bound therefore gives
+\[
+    \ell_{i+1}=d h_0+i l+O_n(1),\qquad
+    \Pi(j)-P(j)=\tfrac12 j(n-j)h_0+O_n(1).
+\]
+In particular $\Pi$ has no interior vertex with
+second difference growing proportionally to $h_0$.
+More directly, the short $j$-space for each $1\le j<n$
+consists of the multiples of $(U+tV)^{n-j}$, by the
+displayed vectors and the strict gap for large $m$.
+These spaces vary with $t$, hence avoid the finite
+set of possible vertex spaces eventually.
+
+These computations alone rule out smaller uniform
+coefficients in either assertion by taking $\eta$
+small, since $R_S\le h_0+O(1)$. Input V and the
+bounds already proved imply $R_S/h_0\to1$, giving
+the asserted simultaneous attainment.
+\end{proof}
+\section{Moving gaps from an incident point and hyperplane}\label{movgap}
+
+We now allow the field and the list to move as in
+Theorem~\ref{movingmain}. Put $d=\mathfrak d(k)$ in this
+section. The coefficient of $d$ in the following gap test
+is independent of rank. Proposition~\ref{contactpair} gives a test which does not
+use minima. The two occurrences of $d$ in the theorem
+have separate origins. One pays for the differential
+in that proposition and one for the width of the
+transference interval \eqref{trans}. If the dual minima
+are known, the more precise test \eqref{dualcut} can
+be used directly.
+
+\begin{theorem}\label{uniformgap}
+Assume the bounded-degree input. For every $\eta>0$ there
+is a constant $C_\eta$ depending only on $n,R,D,\eta$.
+If
+\begin{equation}\label{ugap}
+       \ell_{j+1}-\ell_j>R_S+2d+\eta B+C_\eta H,
+       \qquad 1\le j<n ,
+\end{equation}
+then $j$ is a vertex of $\Pi$. Its minimiser is exactly
+the short space at $\ell_j$ and has Pl\"ucker height
+$O_\eta(H)$. For every integer $0\le i\le n$,
+\begin{equation}\label{ugapbound}
+  \Pi(i)-P(i)\le
+       \frac{i(n-i)}2(R_S+2d)+\eta B+C_\eta H.
+\end{equation}
+The coefficients of $R_S$ remain sharp by
+Theorem~\ref{gaptheorem}. No optimality for $d$ is asserted.
+\end{theorem}
+
+\subsection{An incidence estimate}
+
+Write $h(W)$ for the Pl\"ucker height.
+Take a $j$-space $W$, a basis $x_1,\ldots,x_j$ of $W$
+and a basis $z_1,\ldots,z_{n-j}$ of its annihilator.
+For any cross pair $(x,z)$ and local row matrix $A_v$
+selected from the given list, put
+\[
+  \kappa_v(x,z)=\log
+  \frac{\|x\|_v\|z\|_v}
+  {\max_i |(A_v x)_i(z A_v^{-1})_i|_v}.
+\]
+Allow $+\infty$ when the denominator vanishes. The products
+always sum to zero. Set
+\[
+ J(x,z)=\sum_{v\mid\infty}\nu_v\kappa_v(x,z)+
+    \sum_{p\ \mathrm{finite}}\nu_p
+                   \max(0,\kappa_p(x,z)-\gamma_p),
+ \qquad T=\max_{r,s}\{h(x_r)+h(z_s)\}.
+\]
+Thus at a good prime we discard the first unit of common
+order of the products. The choices of bases may even be
+made separately for the different pairs.
+
+\begin{proposition}\label{contactpair}
+For every $\rho>0$, under the bounded-degree input there is
+$C_\rho$ depending only on $n,R,D,\rho$ such that either
+$h(W)\le C_\rho H$ or at least one cross pair satisfies
+\begin{equation}\label{contactbound}
+ J(x,z)\le h(x)+h(z)+d+\rho T+C_\rho H .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose both alternatives fail along a sequence with
+$C_\rho\to\infty$. Since $h(W)\le\sum_r h(x_r)+O_n(1)$,
+we have $T\to\infty$ and $H=o(T)$. Pass to a generic
+subsequence on a minimal irreducible locus of the parameters
+and all the projective columns and rows. Fix the pattern
+of invertible bases. Write $S_0$ for the closure of the
+parameter image. The span map has nonzero differential
+relative to $S_0$. Otherwise every affine Pl\"ucker ratio
+would be algebraic over $\overline{\Q}(S_0)$ by separability.
+Specialising polynomial equations on a dense open as in
+Section~\ref{moving} would give $h(W)=O(H)$.
+
+Write $X,Z$ for local projective lifts of one pair.
+For some pair the relative form $\omega=Z\,d_{/S_0}X$
+is nonzero. These pairings are exactly the matrix
+coefficients of the differential into
+$\operatorname{Hom}(W,k^n/W)$ in the indicated bases at
+the generic point. Here the vector spaces are taken over
+the function field. Since $ZX=0$, a change of lift
+multiplies $\omega$ by the two scaling factors.
+Let $L_x,L_z,M$ denote the corresponding two hyperplane
+classes and the parameter class.
+
+For each invertible basis $I$, homogenise its entries in
+the parameter coordinates to form $A_I$. Use the $n$
+sections of $L_x+L_z+nM$ given by
+\[
+       (A_I X)_i (Z\operatorname{adj}(A_I))_i .
+\]
+They cannot all vanish identically, since
+\[
+ (\det A_I)\omega
+    =\sum_i (Z\operatorname{adj}(A_I))_i\,
+                       d_{/S_0}(A_I X)_i .
+\]
+An identically zero product contributes zero on the right.
+The surviving products give $J(x,z)=O(T+H)$ on the
+generic sequence. Indeed for each basis bound its minimum
+local height by that of one surviving product, whose
+negative parts are bounded by summable constants in fixed
+projective coordinates. Converting to $\kappa_v$ costs
+$O(H)$ in total absolute error, since the correction is
+$n\log\|(1,a)\|_v-\log|\det A_I(1,a)|_v$ for parameter
+point $a$, with finitely many possible $I$. Thus $d/T$
+is bounded, and we may assume it tends to $\delta$.
+
+Principalise the ideals generated by these products for all bases on one
+smooth projective model and resolve the reduced union
+of the zero divisors of the surviving sections, including
+the parameter hyperplane at infinity. Denote the initial
+boundary by $\Delta_0$. Apply Lemma~\ref{separate} with
+an integer $H_0$ and use the reduced total boundary
+$\Delta$. Write $B_I$ for the common zero divisor for
+basis $I$ and $B_*=\sum_{F\subset\Delta} b_F F$ for
+their coefficientwise maximum. On each horizontal $F$
+the logarithmic coefficients of $\omega$ vanish to order
+at least $b_F$, by the displayed differential identity.
+Here $\det A_I$ has order zero and the differential of
+each nonzero factor is that factor times a logarithmic
+differential. For $b_F=0$ the ordinary relative form is
+regular at the generic point and has zero residue.
+
+Use $T$ for the normalising height in Section~\ref{moving}.
+The sum of all projective hyperplane classes pulled back
+to the model is big with height $O(T)$, and the parameter
+class has limiting degree zero. The same holds for any
+fixed vertical divisor. By the relative cotangent estimate
+$\mu_{\max}(\mathcal C_{\rm rel})\le\delta$, the
+single-differential argument of \eqref{frameupper} gives
+\[
+ \limsup \frac{h_{B_*}-\sum_{b_F>0}N^{(1)}(F)
+                         -h(x)-h(z)}{T}\le\delta .
+\]
+Indeed the source divisor on the adapted cover, in
+downstairs notation, is
+$B_*-L_x-L_z-\sum_{b_F>0}(1-\theta_F)F$
+up to vertical terms. Divisors with $b_F=0$ require
+no loss. Clear denominators, take slopes and let
+$\theta_F$ increase to $\beta_F$ as before.
+
+Locally $B_*$ dominates the common divisor for the
+selected basis. After removing that divisor the sections
+have no common zero. Hence the local lower bound before
+truncation is $\kappa_v$ up to the above corrections and
+summable errors. At good finite primes the height remains
+nonnegative after subtracting the component counts, since
+each $b_F>0$ is an integer. When at most one component
+is met this pays for precisely the positive-part convention
+in $J$. At multiple contacts the additional loss is at
+most
+\[
+       (\dim X_0)h_{\Delta_0}/H_0+O_{H_0}(1),
+\]
+where $X_0$ is the initial model. The same local argument
+as in Lemma~\ref{framegap} applies after adjoining a fixed
+field of definition. Ramification over fixed primes affects
+the truncation by $O(1)$. Since $h_{\Delta_0}=O(T)$
+independently of $H_0$, the last two estimates give
+\[
+ \limsup\frac{J(x,z)-h(x)-h(z)-d}{T}\le O(1/H_0).
+\]
+Choose $H_0$ sufficiently large. This contradicts failure
+of \eqref{contactbound} for every cross pair.
+\end{proof}
+
+\subsection{The trace dual and a sharper cut criterion}
+
+Write $e_p=\ord_p\mathfrak D_k$ for the exponent of the
+different. Then $\sum_p e_p\lambda_p=d$. Let $t_i$ be
+the logarithmic minima for rows $z$ with
+\[
+ \log |(z A_v^{-1})_a|_v\le
+       {\bf1}_{v\mid\infty}t+\alpha_{va}+
+       \begin{cases}
+          e_v\gamma_v & v\text{ finite},\\
+          0 & v\mid\infty .
+       \end{cases}
+\]
+Put $b_i=-t_{n+1-i}-d$. We use
+\begin{equation}\label{trans}
+         \ell_i-d-O_{n,D}(1)\le b_i\le\ell_i+O_n(1).
+\end{equation}
+
+The first inequality is adelic transference, as in
+Thiel~\cite[Definition 3.7 and Theorem 1.1]{thiel}.
+We recall the argument to track the different and to
+allow maximum norms at the infinite places. The lattice
+of rows cut out by the finite conditions is the integral
+dual of the original lattice under the real extension of
+$\operatorname{Tr}_{k/\Q}(zx)$. Indeed stability under
+$\mathcal O_k$ makes trace integrality equivalent to
+$zx\in\mathfrak D_k^{-1}$ for every lattice vector.
+Localisation gives exactly the displayed inequalities.
+For the trace dual and norm of the different see
+\cite{different}. At infinity the two bodies are polar
+up to factors depending only on $n,D$. In the coordinates
+$(A_v x)_a e^{\alpha_{va}}$ and
+$(z A_v^{-1})_a e^{-\alpha_{va}}$ the trace form pairs
+the real coordinates by multiplication and the complex
+ones by twice the real part of the product. Thus this
+comparison is uniform even for ill-conditioned matrices.
+
+In real dimension $N=nd_k$, the sums of complementary
+real logarithmic minima of a lattice and its polar dual
+are between zero and $O_N(1)$. The lower bound follows
+from a nonzero integral pairing between complementary
+families of total size $N+1$. The upper bound follows by
+summing and applying Minkowski's second theorem to both
+bodies, since the lattice covolumes cancel and the volume
+product here is bounded below by the preceding coordinate
+description. Real indices $(i-1)d_k+1$ and
+$(n-i)d_k+1$ suffice for $i$ and $n+1-i$ independent
+vectors over $k$, respectively. Their sum is at most
+$N+1$. This gives $\ell_i+t_{n+1-i}\le O_{n,D}(1)$.
+Conversely some pair of the two $k$-families has
+$zx\ne0$. At finite primes its log norm sums to at most
+$d$, and at infinity to at most
+$\ell_i+t_{n+1-i}+\log n$. The product formula proves
+the second inequality in \eqref{trans}.
+
+\begin{proof}[Proof of Theorem~\ref{uniformgap}]
+It suffices for a cut that
+\begin{equation}\label{dualcut}
+     g=b_{j+1}-\ell_j>R_S+d+\eta B+C_\eta H .
+\end{equation}
+By \eqref{trans} this follows from \eqref{ugap} with
+a suitable constant. Choose $j$ independent columns at
+$\ell_j$ and $n-j$ independent rows at $t=t_{n-j}$.
+The product formula just used gives $zx=0$ for every
+pair as soon as $g>\log n$. Thus these are bases of a
+space $W$ and its annihilator. The upper estimate in
+\eqref{trans} ensures a strict primal gap.
+
+For every pair the finite products in $\kappa_p$ have
+log norm at most $e_p\gamma_p$. At infinity they have
+log norm at most $\ell_j+t$. At a finite prime outside
+$S$, all weights are equal. Inverting the two matrices
+therefore gives
+\[
+ \log\|x\|_p+\log\|z\|_p-e_p\gamma_p\le
+        \log^+\|A_p^{-1}\|_p+\log^+\|A_p\|_p .
+\]
+The right sides have weighted sum $O(H)$ by the minor
+formulas. We may drop these primes at this expense and
+pay one count at each prime in $S$. Consequently
+\begin{align*}
+ J(x,z)&\ge h(x)+h(z)-\ell_j-t-d-R_S-O(H)\\
+       &=h(x)+h(z)+g-R_S-O(H).
+\end{align*}
+Also $h(x)\le\ell_j-M+O(H)$ and
+$h(z)\le t+M+B+d+O(H)$, so $T\le B-g+O(H)$.
+Apply Proposition~\ref{contactpair} with $\rho=\eta/2$.
+For a sufficiently large constant in \eqref{dualcut},
+the only possible alternative is $h(W)=O_\eta(H)$.
+
+It remains to identify the vertex. If $V\subset W$
+has height $O_\eta(H)$, extend its greedy rows at each
+place to those on $W$. Every additional row can be
+made to vanish on $V$ by subtracting earlier rows
+of at least the same weight. The resulting forms give
+a basis on $W/V$. Their total local coefficient losses
+are $O_\eta(H)$ by the minor formulas. Choose
+$\dim(W/V)$ of the short columns independent modulo
+$V$ and apply the product formula to their quotient
+determinant in a fixed adapted chart of height
+$O_\eta(H)$. This gives
+\[
+   c(W)-c(V)\le (\dim W-\dim V)\ell_j+O_\eta(H).
+\]
+Here the local determinant of the quotient forms is
+also charged to the minor losses, using both the
+determinant and its inverse. For $U\supset W$ of
+height $O_\eta(H)$ apply the same inequality to
+$U^\perp\subset W^\perp$ with the short rows.
+For the dual body the greedy weights are $-\alpha_{va}$
+with a common finite shift $-e_v\gamma_v$.
+A set of coordinates restricts to a basis on $W$ if
+and only if the complementary dual coordinates restrict
+to a basis on $W^\perp$, by complementary minors.
+The dual cost on $W^\perp$ is therefore
+$c(W)-c(k^n)-(n-j)d$. Subtraction gives
+\[
+    c(U)-c(W)\ge(\dim U-\dim W)b_{j+1}-O_\eta(H).
+\]
+
+Take $\mu=(\ell_j+b_{j+1})/2$ and let $V_0$ be a
+vertex minimising $c(V)-\mu\dim V$. By
+Theorem~\ref{movingpoly} and its proof, $V_0$ has
+height $O(H)$. The sum and intersection with $W$
+have height $O_\eta(H)$ by elimination. Apply the
+two inequalities to these spaces. Submodularity gives
+\[
+ c(V_0)-c(W)-\mu(\dim V_0-j)
+ \ge \tfrac12 g\big(\dim(V_0+W)-\dim(V_0\cap W)\big)
+                                      -O_\eta(H).
+\]
+The constants here use the height bound already obtained
+with a fixed preliminary cut constant. Increasing that
+constant forces $V_0=W$. Hence $j$ is a vertex, with
+the claimed minimiser.
+
+Finally $c(W)\le P(j)+O_\eta(H)$ at each cut by the
+determinant of the nested short basis, now using all
+$j$ individual minima. This holds also at the endpoints.
+Interpolate between consecutive cuts of \eqref{ugap}
+as in Theorem~\ref{gaptheorem}, reducing $\eta$ by a
+rank-dependent factor. This proves \eqref{ugapbound}.
+\end{proof}
+
+\section{Effectivity for a fixed list}\label{effect}
+
+We distinguish a terminating reduction from a useful
+numerical bound. The following argument is for the former.
+It does not require an algorithm to compute a movable cone
+or a foliation.
+
+\paragraph{Input EV.}
+Use the effective assertion of OpenAI \cite[Theorem A]{openai}
+in the fixed-field setting of Input V, with height
+presentations by differences of generated line bundles.
+We require the algorithm to return both the proper closed
+set and an additive bound for a prescribed rational error.
+We allow finite extensions as fixed ground fields. As
+elsewhere this is an external input.
+
+\begin{theorem}\label{effective}
+Assume Input EV. For a fixed number field, list given by
+algebraic numbers and positive rational precisions, one
+can compute the linear exceptions and an additive bound
+in Theorem~\ref{rmain}, constants in Theorems~\ref{polygon}
+and \ref{gaptheorem}, and a finite list containing all
+possible short spaces at the gaps of \eqref{onegap}.
+The constants are uniform in the places, chosen bases
+and weights. The assertion concerns the constants and
+spaces. It does not require deciding comparisons involving
+arbitrary input real weights.
+\end{theorem}
+
+We first describe the finite calculations used in the
+reduction. Models, sections, divisors and maps are given
+by equations over number fields. One may enumerate
+auxiliary objects with their certificates over
+$\overline{\Q}$, taking a finite field of definition
+after any finite search. In particular:
+\begin{itemize}
+\item Line bundles may be given by transition functions,
+with enough generators after twisting by a projective
+embedding. Enumerate sections, generating systems,
+isomorphisms and effective divisor witnesses. The
+compatibility identities and covering conditions can
+be checked on finite affine covers by polynomial ideal
+operations. Relations in the Picard group need only be
+enumerated with witnesses, never decided negatively.
+\item One can search for the projective modifications
+used above with equations for a birational inverse
+on a nonempty open, the indicated principalisations
+and local smooth normal crossings charts. Smoothness,
+covering, equalities of ideals on the charts and
+the boundary conditions are finite algebraic checks
+using the Jacobian criterion and localisation.
+Existence follows from resolution and principalisation
+in characteristic zero \cite[Section 1]{wlod}.
+In the quotient step below
+even the toroidal structures need not be recognised.
+\item All bounded height comparisons used here admit
+rational upper errors. For clarity, two generating
+lists for the same bundle can be compared on the
+graph of their maps in a product of projective spaces.
+On coordinate charts, choose a maximal coordinate
+in each factor, so all affine coordinates are bounded
+by one. A ratio between the two corresponding nonvanishing
+local generators is an invertible regular function
+on the chart. Include an embedding of the original
+projective variety in the graph and express the ratio
+and its inverse by polynomials there, by enumerating
+identities in the affine coordinate ring. The coefficient
+norms and term counts give the two bounds, trivial
+off finitely many places. For an effective divisor use
+a generated presentation after twisting and include
+the defining section times the generators of the twist.
+This gives a lower bound off the support, with the
+integral order at good places. This procedure also
+compares residual base-point-free systems, tensor
+products and pullbacks, and is stable under field
+extension. For a support inclusion, clear denominators
+in the finite radical-ideal identities on charts to
+compute a finite set outside which the inclusion
+persists. Enlarging that set changes a truncated
+count by a computably bounded amount.
+\end{itemize}
+
+Here is the compactness argument that makes a search
+for bounds terminate. Fix one of the smooth models $X$
+with boundary $\Delta$ in the fixed-list proofs.
+Let $L_0$ be a big globally generated bundle with a
+given projective height, namely $L$ in the Wronskian
+case and $\sum L_i$ in the frame case. Introduce
+formal real numbers $a(M)$ for presented line bundles,
+with $a(L_0)=1$. Impose additivity and all witnessed
+isomorphisms, and $a(E)\ge0$ for every effective
+divisor $E$. Use also
+\[
+  0\le u_F\le a(F),\qquad F\subset\Delta .
+\]
+All coordinates can be bounded in compact rational
+intervals. For $M$ find witnesses that $m L_0\pm M$
+have effective representatives by searching over $m$.
+Such witnesses exist by bigness, and give the bounds
+$|a(M)|\le m$.
+
+Enumerate the following further inequalities:
+\begin{equation}\label{certineq}
+ a(M)\le\sum_{F\in J_0}u_F .
+\end{equation}
+A witness consists of a smooth projective birational
+model $\mu:X'\to X$, a dominant morphism $g:X'\to B'$
+to a smooth projective variety, a reduced simple normal
+crossings divisor $\Gamma$ there, an effective divisor
+$A$ on $X'$ and a subset $J_0$ of the boundary components,
+with
+\[
+ \mu^* M+A\simeq g^*(K_{B'}+\Gamma),\qquad
+ g^{-1}|\Gamma|\subset |A|\cup
+     \bigcup_{F\in J_0}\mu^{-1}|F| .
+\]
+These data can be checked directly. In particular
+Proposition~\ref{quot} supplies such a witness for
+every quotient required in the slope proof.
+
+Every solution of the enumerated conditions gives a
+movable class $\alpha$ with $\alpha\cdot M=a(M)$.
+Indeed numerical triviality implies vanishing by adding
+small rational ample classes to either sign, since
+positive integral multiples of ample classes have
+sections. Now use the base change and duality argument
+of Lemma~\ref{alpha}. The entire slope proof applies
+with $a(F),u_F$ in place of $A_F,N_F$ because it only
+used the displayed constraints and the geometric
+results. In particular all these solutions satisfy
+\begin{align}
+ 0&\le n+\sum_F\max_{(r,j_F)}(r u_F-j_F a(F))
+                   &&\text{in the Wronskian case},\label{certjet}\\
+ 0&\le a(L_*)-a(B_*)+\sum_{b_F>0}u_F
+                   &&\text{in the frame case}.\label{certframe}
+\end{align}
+Only finitely many rational linear expressions occur
+in either test, taking the maximum over all tuples
+of choices in \eqref{certjet}. They can be computed
+by differentiating in rational coordinates on a dense
+smooth open, testing identities in the function field
+and taking orders in local frames at the specified
+divisors.
+Fix a positive rational $\rho$. Adjoin the requirement
+that the right side of the relevant test be at most
+$-\rho$, a finite system of weak linear inequalities.
+By compactness of the product of the intervals already
+some finite subsystem is infeasible. This is a stopping
+criterion: enumerate constraints, including bounds for
+each coordinate used, testing finite rational linear
+feasibility each time. Run the searches for witnesses
+in parallel so that an absent witness cannot block
+enumeration. Keeping the failing test and the
+normalisation unchanged, find a rational $\sigma>0$
+such that allowing an additive slack $\sigma$ in
+each other inequality still gives infeasibility.
+This too terminates by finite-dimensional compactness,
+using the relaxed bounds with slack at most one.
+
+Turn this finite certificate into height inequalities
+by taking $a(M)=h_M/h_{L_0}$ and
+$u_F=N^{(1)}(F)/h_{L_0}$ for sufficiently large
+$h_{L_0}$. Tensor identities, effectiveness and the
+truncated upper bounds hold with the required slack off
+computable proper closed sets once the denominator is
+large enough, by the finite comparisons above. For
+each \eqref{certineq} use Input EV on the indicated
+base as in Proposition~\ref{quot}. The height of the
+pullback of a chosen ample bundle is at most
+$m h_{L_0}+C$ off a proper subset, by finding an
+effective representative for the difference on $X'$
+using $\mu^*L_0$. Choose the Vojta precision so that
+its product with $m$ is below $\sigma/2$. This gives
+the required slack with an explicit height threshold.
+Use a common fixed field for all these applications,
+and take the proper images of excluded subsets on the
+birational model, adding the complement of the chosen
+isomorphism open. Dominance ensures that the pulled back
+base exceptions are proper. Thus off a computable proper
+closed set the right side of the relevant test in actual
+heights is at least $-\rho h_{L_0}-C_\rho$. For bounded
+$h_{L_0}$ this follows by the same comparisons with
+$mL_0\pm M$, increasing the constant. This proves
+effective versions of the two height comparisons
+without needing an effective slope decomposition.
+
+\begin{proof}[Proof of Theorem~\ref{effective}]
+For the fixed-list subspace inequality choose an initial
+boundary and compute $h_{\Delta_0}\le m h_L+C$ off a
+proper subset by an effective divisor witness. Take
+the separation parameter so large that $(\dim X)Tm/H$
+is less than one third of the desired precision.
+Use the finite certificate on the resulting model with
+$\rho$ smaller than another third. In the local summation
+of Proposition~\ref{gen} choose a maximising term at
+each $F$ for the actual heights and counts. All errors
+are bounded by the finite comparisons, including at the
+finitely many fixed bad places. This gives
+\eqref{weighted} off a computable proper subset of the
+given spanning locus. Descend on its irreducible
+components as in that proof. Decomposition, linear spans,
+intersections with the ground field and bounds on
+zero-dimensional sets are computed by elimination and
+linear algebra. Depth and branching are finite.
+
+For the frame argument work on loci of projective
+frames, starting with the entire product. Ignore
+components contained in the determinant zero set.
+Whenever the first $j$ columns have constant span,
+record it. A constant space that occurs for a rational
+frame is defined over the ground field. Otherwise compute
+a nonzero component of the differential and principalise
+as in Lemma~\ref{framegap}. With $h_{L_0}=\sum_i h_i
+\le n^2 B+O(1)$ choose $H_0$ and $\rho$ so that
+$n^2((\dim X)m/H_0+\rho)<\eta$ using the initial
+boundary comparison. Apply the frame certificate
+and the same local summation. This gives
+$\ell_{j+1}-\ell_j\le R_S+\eta B+C$ off a computable
+proper subset. Continue on that subset. This procedure
+terminates by dimension and gives the required finite
+spaces.
+
+For completeness, to compute the possible vertex spaces
+of $\Pi$ one does not need to decide rational realisability
+of arbitrary rank patterns. Work over the algebraic
+closure in each Grassmannian and list the finitely many
+rank patterns by minors. A geometric vertex space is
+unique by submodularity, hence fixed by Galois and defined
+over the ground field. Thus the geometric polygon is
+already the original one, since all its vertices are
+attained there. A pattern giving a vertex has a singleton
+geometric realisation, by uniqueness. Compute these
+singletons by elimination, retaining the ground-field
+spaces. The volume and inverse matrix errors for the
+finite lists and spaces can be bounded by determinants,
+the field covolume and Minkowski's inequalities. The
+quotient descent in Lemma~\ref{step} is a finite tree
+with effective exceptions by the first part of this
+proof. This computes the constants in the polygon
+bounds and the further enlargements in the gap argument.
+\end{proof}
+
+This reduction gives no useful complexity estimate.
+We have not implemented the geometric enumeration or
+computed the resulting numerical constants. We make
+no effectivity assertion here for the moving-parameter
+theorems.
+\section{Converse and range of the reduction}
+
+\begin{proposition}\label{inverse}
+For any positive integer $N$, the family of
+Theorem~\ref{rmain} in all ranks up to $N$ and for all
+finite lists over $k$ is equivalent to the family of
+first-minimum inequalities \eqref{first} in those ranks
+for all such lists. The equivalence does not assume Input V.
+\end{proposition}
+\begin{proof}
+The forward implication was the descent argument, which
+has no rank restriction once the arithmetic inequalities
+are given. Conversely, fix a list in rank $n\le N$ and a
+point off its kernels. For chosen bases at all places
+take $\alpha_{vi}=u_{vi}(x)$, so only finitely many finite
+weights are nonzero. We have
+\[
+ c(k^n)-\mathcal E=\Phi(x,I),\qquad B=O(h(x)+1)
+\]
+uniformly. For the latter bound each $u_{vi}$ has negative
+part bounded by summable constants, and its total sum for
+one form is $h(x)$.
+
+The vector $x$ can be given a common scalar so that it
+is feasible at $h(x)+O(1)$. Indeed the fractional ideal
+of admissible scalars at finite places consists of
+$\beta$ with $|\beta|_p\|x\|_p\le1$. Its norm is
+$\exp(d_k\sum_{p}\nu_p\log\|x\|_p)$. Archimedean
+radii $C_k\exp(h(x))/\|x\|_v$ have product with local
+degree multiplicities $C_k^{d_k}$ times that norm.
+Minkowski supplies a nonzero $\beta$ for a field constant.
+Fix this representative once for all steps.
+
+Start with $W=0$. On $k^n/W$ use the additional greedy
+rows constructed in Lemma~\ref{step} with ambient space
+$k^n$ and their original weights. Provided $x\notin W$,
+its projection is feasible at $h(x)+O_W(1)$ after a
+further bounded scalar adjustment. Indeed the fixed
+elimination losses $b_v$ at finite places can be cleared
+by a fixed nonzero integer, with bounded archimedean
+cost. The new oscillation is at most $B$. By
+\eqref{first} on this quotient choose a nonzero subspace
+$V/W$ giving
+\[
+ c(V)-c(W)\le (\dim V-\dim W)
+             (h(x)+\eta B+O_\eta(1))+\mathcal E(V/W).
+\]
+To see the identity of costs, scan the original rows in
+order. Those selected on $W$ remain independent on $V$.
+For any other row subtract its earlier $W$ pivots. It
+adds rank on $V$ exactly when the resulting quotient row
+adds rank on $V/W$ beyond the previously selected quotient
+rows. Thus both selected weights and valuations agree.
+
+Use finite representatives of the quotient restriction
+patterns at each step. The resulting tree of possible
+$W$ is finite and independent of $x$ and all the local
+choices. Omit the finitely many proper members from the
+point set so projection is always nonzero. On reaching
+the full space sum the bounds and use
+Lemma~\ref{partition}. This gives
+$\Phi(x,I)\le nh(x)+n\eta B+O_\eta(1)$, proving
+\eqref{weighted} for sufficiently small $\eta$.
+\end{proof}
+
+The restricted cost in \eqref{first} is important in the
+converse. A statement using the full cost at each stage
+would allow repeated payment for the same prime. The
+ordinary polygon estimate \eqref{poly} alone is not
+used for this implication.
+
+
+
+\section{Necessity of every valuation profile}\label{sharp}
+
+We prove optimality with the field $\Q$ and a fixed list.
+Here no arithmetic conjecture or Input V is needed for
+the assertion that a proposed uniform improvement is
+impossible. The argument will force the radical estimate
+it needs from the proposed estimate itself.
+
+\begin{theorem}\label{necessary}
+Fix $n\ge2$. For each $1\le k\le n$ let $F_k$
+be nonnegative symmetric functions on integer lists of
+length $k$, invariant under translation, with
+$F_k\le E_k$. Suppose that for all fixed rational lists
+of forms the first-minimum assertion \eqref{first}
+holds with every $E_k$ replaced by $F_k$, for every
+$\eta>0$. Then $F_n=E_n$ identically.
+The same conclusion in rank $n$ holds if one assumes
+instead \eqref{weighted} for every fixed rational list
+with $G_n$ replaced by $\sum a_i-F_n(a)$, allowing
+arbitrary finite linear exceptions for each precision.
+\end{theorem}
+
+Thus, within the indicated class of local costs, even
+a reduction on a single sorted list cannot be uniform.
+All the examples below can be taken from lists with at
+most $3n$ forms.
+
+\subsection{The curve and the three bases}
+
+Fix $0=d_1\le\cdots\le d_n$. Define
+\[
+ w_1=0,\qquad w_i=\max(d_i,w_{i-1}+1),\qquad
+ b_i=w_i-i+1=\max_{a\le i}(d_a-a+1).
+\]
+Thus $\sum b_i=G_n(d)$ and $G_n(w)=G_n(d)$.
+Each $d_i$ occurs among $w_1,\ldots,w_i$. Indeed if
+$w_i>d_i$ then the recursive construction could not
+have jumped across $d_i$ at an earlier index, since
+all earlier $d_j\le d_i$. Put
+\[
+ x(t)=(t^{w_1},\ldots,t^{w_n}).
+\]
+Use the following three rational bases.
+\begin{enumerate}
+\item The coordinate forms $X_i$.
+\item Forms $A_i$ consisting of $X_i$ if $w_i=d_i$ and
+$X_i+X_l$ if $w_l=d_i<w_i$. These are triangular and
+$A_i(x(t))$ has order $d_i$ at zero.
+\item Integral forms $B_i$ with $B_i(x(t))$ of order
+$i-1$ at $t=1$. The first $n$ derivatives of $x$
+starting at order zero are independent there by the
+Vandermonde determinant on the distinct $w_i$. Use the
+dual basis and clear fixed denominators.
+\end{enumerate}
+For even $m\to\infty$ put
+\[
+ t=1+2^{3m}=UV,\qquad U=1+2^m,\quad V=1-2^m+2^{2m}.
+\]
+The two odd factors are coprime since their gcd divides
+three and $m$ is even. Set $h_0=\log t$ and
+$h=w_n h_0$. Then $\log U/h_0\to1/3$ and
+$\log V/h_0\to2/3$.
+
+Use at infinity the coordinate basis with weights
+$(w_n-w_i)h_0$, at two the $B_i$ with orders
+$3m(i-1)$, at $p\mid U$ the coordinate basis with
+orders $w_i\ord_p U$, and at $p\mid V$ the $A_i$ with
+orders $d_i\ord_p V$. Elsewhere use coordinates with
+zero targets. The point $x(t)$ is feasible at $h$ and
+$B=O_n((1+w_n)h_0)$. The use of two distinct odd
+factors will prevent a tie with a proper subspace.
+
+\subsection{Excluding cheaper proper subspaces}
+
+Let $W$ have dimension $k$. Take its greedy pivot indices
+$I=(i_1,\dots,i_k)$ for the coordinate forms in increasing
+index order. These give the infinite cost
+$kh-h_0\sum_{i\in I}w_i$. We give lower bounds at the
+finite primes after subtracting the costs $E_k$ of the
+selected rows. They remain valid for any $F_k\le E_k$.
+
+At two the greedy indices for the forms $B_i$, selected
+from the highest index down and then sorted increasingly,
+are componentwise at least $I$. Indeed the common kernel
+of $B_{j+1},\ldots,B_n$ is spanned by the derivatives
+of $x$ at one of orders zero through $j-1$. Its projection
+to the first $j$ coordinates is injective by the same
+Vandermonde determinant. Its intersection with $W$ has
+dimension at most the rank of the first $j$ coordinate
+forms on $W$. This is precisely the required pivot
+inequality. Hence the adjusted contribution is at least
+\[
+ h_0\sum_{i\in I}(i-1)-O_n(1).
+\]
+Here the finite cost at the single prime two is bounded.
+
+At primes of $V$ the rows $A_i$ with $i\in I$ are
+independent on $W$. To see this use a basis of $W$
+with leading positions $I$ and the triangular form of
+the $A_i$. Thus the greedy orders dominate this sublist
+componentwise after sorting. Now
+\begin{equation}\label{subg}
+ G_k(d_I)\ge\sum_{i\in I} b_i .
+\end{equation}
+For $i=i_j$ and any $a\le i$, take the first index
+$i_l\ge a$ in $I$. Then $l\le a$ and
+$d_{i_l}-l+1\ge d_a-a+1$. Maximise and sum.
+The function $G_k$ is nondecreasing and $G_k(ea)\ge
+e G_k(a)$ for integers $e\ge1$ by \eqref{defg}.
+The adjusted contribution of $V$ is therefore at least
+$\log V\sum_{i\in I} b_i$.
+
+At primes of $U$, let $J$ be the coordinate pivot indices
+selected in decreasing index order and then sorted.
+They dominate $I$. Since $w$ is strictly increasing,
+\[
+ G_k(w_J)=\sum_{j\in J}w_j-\binom{k}{2}
+    \ \ge\ \sum_{i\in I} b_i .
+\]
+This gives at least $\log U\sum_{i\in I} b_i$. Equality
+in the displayed inequality requires $J=I$ and
+$I=\{1,\ldots,k\}$, since $\sum_{i\in I}(i-1)\ge\binom{k}{2}$.
+Then $W$ is the span of the first $k$ coordinate vectors.
+If $k<n$, $B_n$ does not vanish on the first coordinate
+vector. Indeed the last $n-1$ coordinates of the first
+$n-1$ derivative rows at one already give a nonsingular
+Vandermonde matrix. Thus the pivot bound at two is strict
+in this last case by at least one index.
+
+Adding the contributions, uniformly for $0<k<n$,
+we obtain for large $m$
+\begin{equation}\label{strict}
+ c(W)-\mathcal E(W)\ge kh+\tfrac14 h_0-O_n(1).
+\end{equation}
+For the full space the same calculation without the
+strict gain gives at least $nh-O_n(1)$.
+
+\subsection{Forcing the cost}
+
+\begin{proof}[Proof of Theorem~\ref{necessary}]
+First take $d_i=i-1$, so $w_i=i-1$ and the two odd
+groups use the same basis. Write $T=\binom n2$.
+The full ordinary cost is $nh+T h_0+O_n(1)$.
+The total subtracted cost with the functions $F_n$
+is at most $T\log\operatorname{rad}(t)+O_n(1)$.
+The first-minimum assertion together with \eqref{strict}
+and $\ell_1\le h$ forces
+\begin{equation}\label{radforced}
+ \log\operatorname{rad}(1+2^{3m})=(1-o(1))h_0 .
+\end{equation}
+Indeed a positive proportional deficit on a subsequence
+would make every candidate in \eqref{first} exceed $h$
+by a fixed positive multiple of $h_0$, contradicting
+that assertion with a sufficiently small fixed $\eta$.
+
+Return to any prescribed $d$. By \eqref{radforced},
+the primes of $V$ occurring to exponent one have total
+logarithmic mass $\log V-o(h_0)$, since $e\le2(e-1)$
+for $e\ge2$. If $F_n(d)<E_n(d)$, the full adjusted
+cost gains at least
+\[
+ (E_n(d)-F_n(d))(\log V-o(h_0))
+\]
+over its earlier lower bound $nh-O_n(1)$. Again
+\eqref{strict} excludes every proper subspace and yields
+a contradiction.
+
+For the version with linear exceptions, use $x(t)$ itself.
+Every nonzero linear form gives a nonzero polynomial
+in $t$, so only finitely many of the points are excluded.
+The ordinary infinite contribution is exactly the target
+sum. At the finite primes the actual orders dominate the
+targets since the first coordinate is one. Monotonicity
+of $G_n$ and $F_n\le E_n$ give the same lower bounds
+for the full adjusted cost, including the first step
+forcing \eqref{radforced}. At simple primes of $V$ the
+actual list is precisely $d$ since each correction
+$1+t^{w_i-d_i}$ is a unit. Thus a strict improvement
+again contradicts \eqref{weighted}. Translation invariance
+finishes the proof.
+\end{proof}
+
+\section{Scope and arithmetic checks}
+
+Sufficiency is a proposed deduction from Input V.
+The equivalence of Proposition~\ref{inverse}, the
+implication of Theorem~\ref{generalabc} and the sharpness
+argument of Theorem~\ref{necessary} do not need that
+input. The proof of necessity concerns a universal
+profile cost. It does not assert that every fixed
+list of forms has the same optimal cost, or that each
+interior index has a pointwise optimal profile cost.
+The sharp coefficient on the support at every index
+is established separately in Theorem~\ref{gaptheorem}.
+
+The script \texttt{refinement.py} tests the complementary
+basis formula with the negative common shift on $9{,}240$
+examples over the field of two elements. It does not check
+the arithmetic transference or the incidence estimate.
+
+The accompanying script \texttt{sharp\_cost.py} checks
+$43{,}749$ sorted profiles through rank nine, including
+$16{,}082{,}490$ sublist comparisons. An earlier
+one-factor test allowed ties with proper subspaces.
+The script also checks a stronger trailing-minor condition
+in sample cases, which is not needed in the proof.
+The script \texttt{flag\_example.py} checks the two
+coefficient frames for $119$ binary form examples,
+$1{,}071$ interior indices and $228$ tests on subspaces.
+The script \texttt{valuation.py} tests partitions,
+the relation determinant and a third-order special
+case of the contact calculation. These are finite
+arithmetic checks. The Lean file \texttt{ValuationCosts.lean}
+uses zero-based indices and proves the list comparisons,
+the staircase identity and the integer inequalities for
+given pivots at arbitrary length. It assumes the required
+order relations on the pivots. The file
+\texttt{PolygonComparison.lean} checks the discrete
+parabola comparison for integer costs, which includes
+rational costs after clearing denominators.
+These checks do not certify the limiting
+or geometric arguments.
+
+\paragraph{Data and code.}
+The \LaTeX{} source, checks and results are in the
+\href{https://github.com/Kohze/optimal-valuation-costs}{public GitHub repository}.
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the proposed deductions, wrote
+the manuscript and local tests, and compared the hypotheses
+with public theorem statements. Neither the global geometric
+argument nor the external Vojta input was verified here
+in a proof assistant. Independent review is required.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{aac} L. Alpöge, Anonymous and Claude,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/statements/EffectiveSubspace.lean}{Effective subspace theorem, formal statement},
+readable edition maintained by A. V. Sutherland, December 2026.
+See also the
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/11-abc-roth-subspace-class-groups}{proof project}.
+\bibitem{adk} D. Abramovich, J. Denef and K. Karu,
+\href{https://arxiv.org/abs/1010.6171}{Weak toroidalization over
+non-closed fields}, arXiv:1010.6171, Theorem 1.1,
+\href{https://doi.org/10.1007/s00229-013-0610-5}{doi:10.1007/s00229-013-0610-5}.
+\bibitem{bdpp} S. Boucksom, J.-P. Demailly, M. P\u aun
+and T. Peternell,
+\href{https://arxiv.org/abs/math/0405285}{The pseudo-effective
+cone of a compact K\"ahler manifold and varieties of negative
+Kodaira dimension}, arXiv:math/0405285.
+\bibitem{cp} F. Campana and M. P\u aun,
+\href{https://arxiv.org/abs/1508.02456v4}{Foliations with positive
+slopes and birational stability of orbifold cotangent bundles},
+arXiv:1508.02456, Sections 2, 5 and 6, especially Theorem 6.4 in version 4.
+\bibitem{bs} E. Breuillard and N. de Saxcé,
+\href{https://arxiv.org/abs/2101.04055}{A subspace theorem for manifolds}, arXiv:2101.04055.
+\bibitem{ef} J.-H. Evertse and R. G. Ferretti,
+\href{https://arxiv.org/abs/1008.2340}{A further improvement of the quantitative Subspace Theorem}, arXiv:1008.2340.
+\bibitem{sernau} L. Sernau,
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/Subspace.lean}{The subspace theorem with explicit bounds},
+\texttt{schmidt\_subspace\_effective}, December 2026.
+
+\bibitem{gkp} D. Greb, S. Kebekus and T. Peternell,
+\href{https://arxiv.org/abs/1408.4308}{Movable curves and
+semistable sheaves}, arXiv:1408.4308,
+\href{https://doi.org/10.1093/imrn/rnv126}{doi:10.1093/imrn/rnv126}.
+\bibitem{goel} D. Goel,
+\href{https://hexagonmath.org/pdf/2612.02916v2}{Conjugate
+configurations flip the discriminant penalty negative and
+unlock exception-free extended abc}, Hexagon 2612.02916v2,
+December 2026, Theorems 7--8 and Appendix C.
+\bibitem{zy} Y. Zhang and Y. Yang,
+\href{https://hexagonmath.org/pdf/2612.02020v1}{A conditional
+higher abc bound without exceptional nondegenerate tuples},
+Hexagon 2612.02020v1, December 2026.
+\bibitem{granville} A. Granville with Claude,
+\href{https://hexagonmath.org/pdf/2612.06917v2}{The
+$abc\ldots d$-conjecture and beyond}, Hexagon
+2612.06917v2, December 2026, Conjecture 3 and
+Sections 6--7.
+\bibitem{openai} OpenAI,
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{Vojta's
+conjecture and strong Bombieri--Lang}, December 2026,
+Theorem A.
+\bibitem{vojcheck} A. V. Sutherland,
+\href{https://math.mit.edu/~drew/vojta/}{Verification files
+for Lean proofs of Vojta's conjecture and related results},
+entries \texttt{TruncatedVojta} and \texttt{EffectiveVojta}.
+\bibitem{different} K. Conrad,
+\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/different.pdf}{The different ideal}, expository notes.
+\bibitem{thiel} C. Thiel,
+\href{https://arxiv.org/abs/1111.4097}{Adelic geometry and polarity},
+arXiv:1111.4097, Definition 3.7 and Theorem 1.1.
+\bibitem{mink} J. Verstra\"ete,
+\href{https://mathweb.ucsd.edu/~jverstra/minkowski.pdf}{Notes on geometry of numbers}, Theorem 2.
+\bibitem{wlod} J. W{\l}odarczyk,
+\href{https://arxiv.org/abs/math/0401401v1}{Simple Hironaka resolution
+in characteristic zero}, arXiv:math/0401401v1.
+\end{thebibliography}
+\end{document}
+

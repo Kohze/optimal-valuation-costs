@@ -1,0 +1,16 @@
+{
+  "critical_contacts": 379380,
+  "cusp_triple_centres": 152252,
+  "exceptional_components": 202610,
+  "fixed_divisor": 2153,
+  "four_required": 6323,
+  "jets": 30774,
+  "ordinary_triple_centres": 18570,
+  "pencil_base_layer": 6,
+  "pencil_direct": 19519,
+  "pencil_equality": 7,
+  "pencils": 19525,
+  "ramified": 22887,
+  "vertical_equality": 6341,
+  "weights": 227920
+}

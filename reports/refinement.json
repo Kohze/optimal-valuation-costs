@@ -1,0 +1,19 @@
+{
+  "prime_orders": {
+    "primitive_separable_cubics": 1900,
+    "residue_classes": 77900,
+    "regular": 9024,
+    "radical_comparisons": 45600,
+    "resultant_charge_needed": 2992,
+    "singular": 622
+  },
+  "sieve_stopping": {
+    "masks_and_cutoffs": 23552,
+    "nonzero_truncation_errors": 16308
+  },
+  "dual_signs": {
+    "subspaces": 462,
+    "dual_cost_identities": 9240,
+    "submodularity": 28000
+  }
+}

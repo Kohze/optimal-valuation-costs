@@ -1,0 +1,11 @@
+{
+  "G_monotone": 19018,
+  "adjugate_identities": 11798,
+  "flag_partitions": 1684864,
+  "gram_cases": 1651,
+  "higher_or_zero": 1066,
+  "local_valuations": 16059,
+  "positive_omission": 810,
+  "series_determinants": 2534,
+  "sharp_series": 16
+}

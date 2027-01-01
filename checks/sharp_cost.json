@@ -1,0 +1,10 @@
+{
+  "jet_equalities": 3420,
+  "ordered_profiles": 43749,
+  "perturbed_bases": 120,
+  "strict_tail_tests": 318204,
+  "sublist_tests": 16082490,
+  "ties_without_auxiliary_factor": 2938,
+  "trailing_minors": 48864,
+  "witness_divisibilities": 2340
+}
